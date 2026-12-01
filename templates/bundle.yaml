@@ -1,0 +1,17 @@
+# Publishes the scheme root certificate to every namespace as a ConfigMap.
+apiVersion: trust.cert-manager.io/v1alpha1
+kind: Bundle
+metadata:
+  name: {{ .Values.bundle.name }}
+spec:
+  sources:
+    - secret:
+        name: scheme-root-ca
+        key: tls.crt
+    {{- with .Values.bundle.additionalRoots }}
+    - inLine: |
+        {{- . | nindent 8 }}
+    {{- end }}
+  target:
+    configMap:
+      key: {{ .Values.bundle.key }}

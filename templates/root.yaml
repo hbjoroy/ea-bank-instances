@@ -1,0 +1,48 @@
+# Bootstraps the scheme root once; never used for anything else.
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: {{ .Values.issuerName }}-bootstrap
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false
+spec:
+  selfSigned: {}
+---
+# The scheme root. Its key never rotates on renewal, so participant CAs it
+# signed stay valid.
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: scheme-root-ca
+  namespace: {{ .Release.Namespace }}
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false
+spec:
+  isCA: true
+  commonName: {{ .Values.root.commonName | quote }}
+  subject:
+    organizations:
+      - {{ .Values.root.organization | quote }}
+  secretName: scheme-root-ca
+  duration: {{ .Values.root.duration }}
+  renewBefore: {{ .Values.root.renewBefore }}
+  privateKey:
+    algorithm: {{ .Values.root.algorithm }}
+    size: {{ .Values.root.size }}
+    rotationPolicy: Never
+  issuerRef:
+    name: {{ .Values.issuerName }}-bootstrap
+    kind: ClusterIssuer
+---
+# Signs participant CAs. Verifiers accept a service certificate only if its
+# participant matches the participant CA that signed it, and only through
+# exactly one participant CA.
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: {{ .Values.issuerName }}
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false
+spec:
+  ca:
+    secretName: scheme-root-ca

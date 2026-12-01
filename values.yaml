@@ -1,0 +1,29 @@
+# FIFTH scheme root of trust.
+#
+# The scheme root signs one CA per participant (Isdalen, Minoa, Bragd, ...);
+# participant CAs sign their own short-lived service certificates. Until
+# ea-bank-security holds the root offline, cert-manager keeps it here, in the
+# cert-manager namespace, which only cluster admins can read.
+#
+# !! Deleting the Secret scheme-root-ca makes cert-manager create a NEW root:
+# !! every participant would stop trusting the others until their participant
+# !! CAs are reissued. Treat it as a root rotation, not a fix.
+root:
+  commonName: FIFTH Scheme Root CA
+  organization: FIFTH
+  duration: 87600h    # 10 years
+  renewBefore: 8760h  # re-signed in year 9, same key
+  algorithm: ECDSA
+  size: 384
+
+# ClusterIssuer that signs participant CAs (charts reference it by name).
+issuerName: scheme-root
+
+# trust-manager Bundle: a ConfigMap with this name in every namespace,
+# holding the root certificate(s) under this key.
+bundle:
+  name: scheme-roots
+  key: roots.pem
+  # Extra roots to publish alongside the current one, for a planned root
+  # rotation (PEM).
+  additionalRoots: ""
