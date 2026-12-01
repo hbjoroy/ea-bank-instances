@@ -79,7 +79,7 @@ bjoroy-bank:
     bankId: "MINO"
     bankSortCodes: "3188,3606,3607,3608,3609,3610"
     nostroScheme: "bragd"
-    imageTag: "1.4.47@sha256:22d82a927c730a33b2251a60ceaca5ca7b1375da777370047723732c51815d80"
+    imageTag: "1.4.48@sha256:1709b956163543a584abf3b6ea350a7758336fe0b7ae6f2779a1c6840fcab32d"
 
   # ── RTP Service Provider ────────────────────────────────────
   rtpSpApi:
@@ -115,7 +115,7 @@ bjoroy-bank:
   heart:
     image:
       repository: "oci.bjoroy.me/heart/api"
-      tag: "0.4.1@sha256:56a1101ded1c5c17e08fdb343cb1a9e6ad784b079d6e389a822fd36b1f9ba9e4"
+      tag: "0.4.2@sha256:d398591e96fd82f464e56084212f606299d4d9603533d163b7fedd7c65c46f60"
 
   treasury:
     treasuryApi:
