@@ -62,11 +62,11 @@ bjoroy-bank:
 
   # ── Core API ──────────────────────────────────────────────────
   coreApi:
-    imageTag: "git-fa147297d0f5b52d6e1023c2c0d8923ee4d3b73a@sha256:5ccf7a01e8cb04d6d4c0a42514a6c028bd13d1b5d5459c7e9055770e9b85c03d"
+    imageTag: "1.4.49@sha256:679b4afe41ac1c7f0ec93aad5dae98006764ebe801db36404c40ac8a78a429e2"
 
   # ── Admin API ────────────────────────────────────────────────
   adminApi:
-    imageTag: "git-d2f92d17e50ef41625d87f1ef80293c1df1eaa30@sha256:6a782169bcc159ca5081b314914a1f5436a5c77dcf48b7a400fc0731f2f4abb0"
+    imageTag: "1.4.49@sha256:3af33140a49d6c7e5a63c149b0dbf793e4ef65ad6bcd6fa4852ac30f27d6aae9"
 
   # ── Channel Gateway ───────────────────────────────────────────
   channelGateway:
@@ -79,7 +79,7 @@ bjoroy-bank:
     bankId: "MINO"
     bankSortCodes: "3188,3606,3607,3608,3609,3610"
     nostroScheme: "bragd"
-    imageTag: "1.4.48@sha256:1709b956163543a584abf3b6ea350a7758336fe0b7ae6f2779a1c6840fcab32d"
+    imageTag: "1.4.49@sha256:ee96991ae3afc10915f529e7193482acaa3d92f5319087ce1bd575f5d61a85c3"
 
   # ── RTP Service Provider ────────────────────────────────────
   rtpSpApi:
@@ -115,7 +115,7 @@ bjoroy-bank:
   heart:
     image:
       repository: "oci.bjoroy.me/heart/api"
-      tag: "0.4.2@sha256:d398591e96fd82f464e56084212f606299d4d9603533d163b7fedd7c65c46f60"
+      tag: "0.4.3@sha256:d7abc874e7e424a9cc77f6108dc617285c08b2cfad98978114653d9e1e3912cf"
 
   treasury:
     treasuryApi:
