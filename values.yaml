@@ -62,11 +62,11 @@ bjoroy-bank:
 
   # ── Core API ──────────────────────────────────────────────────
   coreApi:
-    imageTag: "1.4.49@sha256:679b4afe41ac1c7f0ec93aad5dae98006764ebe801db36404c40ac8a78a429e2"
+    imageTag: "1.4.50@sha256:4b47b7a1f131815feacf313f886310a26f0283fd63773fee8a42bdd5cfaca8dc"
 
   # ── Admin API ────────────────────────────────────────────────
   adminApi:
-    imageTag: "1.4.49@sha256:3af33140a49d6c7e5a63c149b0dbf793e4ef65ad6bcd6fa4852ac30f27d6aae9"
+    imageTag: "1.4.50@sha256:4b9cbb3263563e53c37886a59b8706e92e671ca9a11b2f32faa2738b83052e6a"
 
   # ── Channel Gateway ───────────────────────────────────────────
   channelGateway:
@@ -79,7 +79,7 @@ bjoroy-bank:
     bankId: "ISDA"
     bankSortCodes: "3288"
     nostroScheme: "bragd"
-    imageTag: "1.4.49@sha256:ee96991ae3afc10915f529e7193482acaa3d92f5319087ce1bd575f5d61a85c3"
+    imageTag: "1.4.50@sha256:3f69d1bf62546e2d511e3a5b2ae77b0d1acbb4d1d15ba1a16b69adc1500d7752"
 
   # ── RTP Service Provider ────────────────────────────────────
   rtpSpApi:
