@@ -62,24 +62,30 @@ bjoroy-bank:
 
   # ── Core API ──────────────────────────────────────────────────
   coreApi:
-    imageTag: "1.4.50@sha256:4b47b7a1f131815feacf313f886310a26f0283fd63773fee8a42bdd5cfaca8dc"
+    imageTag: "1.4.51@sha256:9684c9e8d3512e732825125b8c682eea5dd6519f2ec1fd23c26ebf9e0708e440"
 
   # ── Admin API ────────────────────────────────────────────────
   adminApi:
-    imageTag: "1.4.50@sha256:4b9cbb3263563e53c37886a59b8706e92e671ca9a11b2f32faa2738b83052e6a"
+    imageTag: "1.4.51@sha256:39bded3c5f79c385cee76cbcb5adb87c9612e3cdc17a01efdaf28982151381ae"
 
   # ── Channel Gateway ───────────────────────────────────────────
   channelGateway:
     scaBaseUrl: "https://minoa-bank.bjoroy.me"
     imageTag: "1.4.24"
 
+  # ── FIFTH scheme trust ────────────────────────────────────────
+  # This bank is a FIFTH participant (participant id = paymentEngine.bankId):
+  # mTLS with Bragd on 8443, booking only on signed settlement outcomes.
+  schemeTrust:
+    enabled: true
+
   # ── Payment Engine (interbank) ────────────────────────────────
   paymentEngine:
-    centralBankUrl: "http://bragd-rtgs-bragd-api.bragd-rtgs.svc.cluster.local:8095"
+    centralBankUrl: "https://bragd-rtgs-bragd-api.bragd-rtgs.svc.cluster.local:8443"
     bankId: "MINO"
     bankSortCodes: "3188,3606,3607,3608,3609,3610"
     nostroScheme: "bragd"
-    imageTag: "1.4.50@sha256:3f69d1bf62546e2d511e3a5b2ae77b0d1acbb4d1d15ba1a16b69adc1500d7752"
+    imageTag: "1.4.51@sha256:bf22e1e8cb6d11ebf89ed6cb5dbf5cc5861b88590881d7677893dda2e020bf72"
 
   # ── RTP Service Provider ────────────────────────────────────
   rtpSpApi:
@@ -115,7 +121,13 @@ bjoroy-bank:
   heart:
     image:
       repository: "oci.bjoroy.me/heart/api"
-      tag: "0.4.3@sha256:d7abc874e7e424a9cc77f6108dc617285c08b2cfad98978114653d9e1e3912cf"
+      tag: "0.4.4@sha256:33fd0d8cb631ef456bc22fd434743b3631d6fce28a40f4a54dac77288d2a7993"
+    runtimeV2:
+      externalJobs:
+        tls:
+          # Heart's worker port trusts only this bank's participant CA.
+          clientCaSecret: "{{ .Release.Name }}-participant-ca"
+          clientCaSecretKey: tls.crt
 
   treasury:
     treasuryApi:
