@@ -12,7 +12,7 @@ scheme root (this chart, ClusterIssuer scheme-root, 10 years)
 - Identities are SPIFFE URIs: `spiffe://bjoroy.me/participant/<ID>` for a
   participant CA, `spiffe://bjoroy.me/participant/<ID>/<service>` for a service.
   A participant CA can only vouch for its own participant (checked by
-  [fifth-trust](https://github.com/hbjoroy/fifth-network/tree/master/crates/fifth-trust)).
+  [fifth-trust](https://github.com/hbjoroy/fifth-trust)).
 - trust-manager (`argocd/trust-manager.yaml`) publishes the root as the ConfigMap
   `scheme-roots` (key `roots.pem`) in every namespace.
 
