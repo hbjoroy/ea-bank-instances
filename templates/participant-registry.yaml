@@ -1,0 +1,98 @@
+{{- range $ns, $id := .Values.participants }}
+{{- if not (regexMatch "^[A-Z0-9]{2,16}$" $id) }}
+{{- fail (printf "participant id for %s must be 2-16 upper-case letters or digits, got %q" $ns $id) }}
+{{- end }}
+{{- end }}
+# The participant registry (namespace -> participant id), read by the
+# admission policies below.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: scheme-participants
+  namespace: {{ .Release.Namespace }}
+data:
+  {{- range $ns, $id := .Values.participants }}
+  {{ $ns }}: {{ $id | quote }}
+  {{- end }}
+---
+# A Certificate issued by the scheme root must be the participant CA of a
+# registered namespace, carrying exactly that participant's identity.
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: scheme-participant-cas
+spec:
+  failurePolicy: Fail
+  paramKind:
+    apiVersion: v1
+    kind: ConfigMap
+  matchConstraints:
+    resourceRules:
+      - apiGroups: ["cert-manager.io"]
+        apiVersions: ["*"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["certificates"]
+  matchConditions:
+    - name: issued-by-scheme-root
+      expression: >-
+        has(object.spec.issuerRef) && object.spec.issuerRef.name == '{{ .Values.issuerName }}' &&
+        has(object.spec.issuerRef.kind) && object.spec.issuerRef.kind == 'ClusterIssuer'
+  validations:
+    - expression: "has(params.data) && request.namespace in params.data"
+      messageExpression: "'namespace ' + request.namespace + ' is not a registered FIFTH participant'"
+    - expression: "has(object.spec.isCA) && object.spec.isCA"
+      message: "the scheme root only signs participant CAs (isCA: true)"
+    - expression: >-
+        has(params.data) && request.namespace in params.data &&
+        has(object.spec.uris) &&
+        object.spec.uris == ['spiffe://{{ .Values.trustDomain }}/participant/' + params.data[request.namespace]]
+      messageExpression: >-
+        'a participant CA in ' + request.namespace + ' must carry exactly the URI spiffe://{{ .Values.trustDomain }}/participant/' +
+        (has(params.data) && request.namespace in params.data ? params.data[request.namespace] : '<unregistered>')
+    - expression: >-
+        !has(object.spec.dnsNames) && !has(object.spec.ipAddresses) && !has(object.spec.emailAddresses)
+      message: "a participant CA carries no DNS names, IP addresses or e-mail addresses"
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: scheme-participant-cas
+spec:
+  policyName: scheme-participant-cas
+  validationActions: ["Deny"]
+  paramRef:
+    name: scheme-participants
+    namespace: {{ .Release.Namespace }}
+    parameterNotFoundAction: Deny
+---
+# Requests to the scheme root may only come from cert-manager itself, which
+# creates them from Certificates admitted above. Nobody can hand-craft a
+# CertificateRequest with an arbitrary CSR.
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: scheme-root-requests
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: ["cert-manager.io"]
+        apiVersions: ["*"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["certificaterequests"]
+  matchConditions:
+    - name: issued-by-scheme-root
+      expression: >-
+        has(object.spec.issuerRef) && object.spec.issuerRef.name == '{{ .Values.issuerName }}' &&
+        has(object.spec.issuerRef.kind) && object.spec.issuerRef.kind == 'ClusterIssuer'
+  validations:
+    - expression: "request.userInfo.username == '{{ .Values.certManagerServiceAccount }}'"
+      messageExpression: "'only cert-manager may request certificates from the scheme root, not ' + request.userInfo.username"
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: scheme-root-requests
+spec:
+  policyName: scheme-root-requests
+  validationActions: ["Deny"]

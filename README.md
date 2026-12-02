@@ -18,13 +18,21 @@ scheme root (this chart, ClusterIssuer scheme-root, 10 years)
 
 Needs cert-manager (rocket-cluster-infra) and trust-manager.
 
-## Known gap
+## Who may get a participant CA
 
-Any namespace that may create cert-manager `Certificate`s could request a
-participant CA from `scheme-root`. Today only Argo CD and cluster admins create
-them. The fix is cert-manager approver-policy (only a participant's own
-namespace may get its participant CA), and later ea-bank-security holding the
-root offline and signing participant CAs for registered participants only.
+`values.yaml` holds the participant registry (namespace → participant id). Two
+ValidatingAdmissionPolicies enforce it at the Kubernetes API:
+
+- `scheme-participant-cas`: a Certificate issued by `scheme-root` must be in a
+  registered namespace, be a CA, and carry exactly
+  `spiffe://bjoroy.me/participant/<its ID>`, with no DNS names, IPs or e-mail
+  addresses.
+- `scheme-root-requests`: only cert-manager itself may create
+  CertificateRequests for `scheme-root`, so nobody can hand-craft a CSR.
+
+A participant can therefore only get its own participant CA, and adding a
+participant is a reviewed change to this branch. Next step: ea-bank-security
+holds the root offline and signs participant CAs from its registry.
 
 ## Root rotation
 
