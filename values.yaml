@@ -27,3 +27,19 @@ bundle:
   # Extra roots to publish alongside the current one, for a planned root
   # rotation (PEM).
   additionalRoots: ""
+
+# The participant registry: which namespace is which FIFTH participant.
+# Only these namespaces may get a participant CA from the scheme root, and
+# only with their own identity (spiffe://<domain>/participant/<ID>), enforced
+# by a ValidatingAdmissionPolicy. Adding a participant is a reviewed change
+# here.
+trustDomain: bjoroy.me
+participants:
+  bragd-rtgs: BRAGD
+  isdalen: ISDA
+  minoa-bank: MINO
+  merchant: BEERS14
+# The ServiceAccount cert-manager's controller runs as; only it may create
+# CertificateRequests for the scheme root (from a Certificate the policy
+# admitted).
+certManagerServiceAccount: system:serviceaccount:cert-manager:cert-manager

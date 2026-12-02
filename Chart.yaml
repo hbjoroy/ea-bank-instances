@@ -2,4 +2,4 @@ apiVersion: v2
 name: scheme-trust
 description: FIFTH scheme root of trust — the scheme root CA, the issuer of participant CAs, and the root bundle in every namespace
 type: application
-version: 0.1.0
+version: 0.2.0
