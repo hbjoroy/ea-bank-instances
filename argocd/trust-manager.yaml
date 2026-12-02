@@ -1,0 +1,38 @@
+# trust-manager: publishes the FIFTH scheme root (scheme-trust) as the
+# ConfigMap scheme-roots in every namespace. Runs next to cert-manager
+# (rocket-cluster-infra), which must be installed first. Images are
+# multi-arch (ARM64).
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: trust-manager
+  namespace: argocd
+spec:
+  project: default
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: cert-manager
+  source:
+    chart: trust-manager
+    repoURL: https://charts.jetstack.io
+    targetRevision: v0.22.1
+    helm:
+      values: |
+        crds:
+          enabled: true
+          # Keep CRDs (and so every Bundle) if the app is ever removed.
+          keep: true
+        app:
+          trust:
+            namespace: cert-manager
+        # Only the scheme root is distributed; no public CA package.
+        defaultPackage:
+          enabled: false
+        resources:
+          requests: {cpu: 10m, memory: 32Mi}
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - ServerSideApply=true

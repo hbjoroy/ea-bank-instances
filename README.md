@@ -13,7 +13,8 @@ main branch           — shared config, ArgoCD ApplicationSet, templates
 Instance branches (one per bank):
 ├── minoa-bank        → ArgoCD app "minoa-bank"    (Minoa Bank)
 ├── isdalen           → ArgoCD app "isdalen"        (Isdalen Bank)
-└── bragd-rtgs        → ArgoCD app "bragd-rtgs"     (Bragd Central Bank)
+├── bragd-rtgs        → ArgoCD app "bragd-rtgs"     (Bragd Central Bank)
+└── scheme-trust      → ArgoCD app "scheme-trust"   (FIFTH scheme root of trust)
 ```
 
 ## Wrapper Chart Pattern
