@@ -1,11 +1,20 @@
 # Bragd Central Bank (RTGS/INST) — instance overrides
 
 bragd-rtgs-chart:
+  # FIFTH scheme trust: banks reach the clearing routes only over mTLS on
+  # 8443, Bragd delivers only to a bank that proves who it is, and settlement
+  # outcomes are signed.
+  schemeTrust:
+    enabled: true
+    participantEndpoints:
+      ISDA: https://payment-engine.isdalen.svc.cluster.local:8443
+      MINO: https://payment-engine.minoa-bank.svc.cluster.local:8443
+
   image:
     repository: oci.bjoroy.me/bank/bragd-api
     # Not read by the chart: the image follows the chart's appVersion
     # (override with bragdApi.imageTag). Kept in step for readers.
-    tag: "0.3.1"
+    tag: "0.4.0"
 
   service:
     port: 8095
