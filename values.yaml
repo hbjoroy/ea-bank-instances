@@ -62,11 +62,11 @@ bjoroy-bank:
 
   # ── Core API ──────────────────────────────────────────────────
   coreApi:
-    imageTag: "1.4.51@sha256:9684c9e8d3512e732825125b8c682eea5dd6519f2ec1fd23c26ebf9e0708e440"
+    imageTag: "1.4.52@sha256:69c4385f9fe745091b2768e29cc33b96da5550478abba84e20eed0f91004d1a6"
 
   # ── Admin API ────────────────────────────────────────────────
   adminApi:
-    imageTag: "1.4.51@sha256:39bded3c5f79c385cee76cbcb5adb87c9612e3cdc17a01efdaf28982151381ae"
+    imageTag: "1.4.52@sha256:f8c8f1188383b1fd4becded7223e87e947e920ea95a033ac19cbe505e625ffd9"
 
   # ── Channel Gateway ───────────────────────────────────────────
   channelGateway:
@@ -85,7 +85,7 @@ bjoroy-bank:
     bankId: "MINO"
     bankSortCodes: "3188,3606,3607,3608,3609,3610"
     nostroScheme: "bragd"
-    imageTag: "1.4.51@sha256:bf22e1e8cb6d11ebf89ed6cb5dbf5cc5861b88590881d7677893dda2e020bf72"
+    imageTag: "1.4.52@sha256:a6e5192b79be789062c909da84d1fc7da0e86a0f61f2e95a5072574ed82c0dd5"
 
   # ── RTP Service Provider ────────────────────────────────────
   rtpSpApi:
