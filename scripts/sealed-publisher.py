@@ -17,7 +17,7 @@ import requests
 REGISTRY = "oci.bjoroy.me"
 SHA = re.compile(r"sha256:[0-9a-f]{64}")
 TAG = re.compile(r"(?:[0-9]+\.[0-9]+\.[0-9]+|git-[0-9a-f]{40})")
-REPO = re.compile(r"(?:heart/(?:api|heart-chart)|bank/(?:admin-ui(?:-chart)?|treasury-(?:api|chart)|accounting-(?:api|chart)|bjoroy-bank|bank-(?:core-api|admin-api|scheduler|definitions-service|payment-engine))|bank-platform/(?:products|treasury|accounting)/[a-z0-9-]+)")
+REPO = re.compile(r"(?:heart/(?:api|heart-chart)|bank/(?:admin-ui(?:-chart)?|treasury-(?:api|chart)|accounting-(?:api|chart)|bjoroy-bank|bank-(?:channel-gateway|core-api|admin-api|scheduler|definitions-service|payment-engine))|bank-platform/(?:products|treasury|accounting)/[a-z0-9-]+)")
 ACCEPT = ",".join(["application/vnd.oci.image.manifest.v1+json","application/vnd.oci.image.index.v1+json","application/vnd.docker.distribution.manifest.v2+json","application/vnd.docker.distribution.manifest.list.v2+json"])
 MAX_BYTES = 1 << 30
 
