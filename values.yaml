@@ -71,7 +71,7 @@ bjoroy-bank:
   # ── Channel Gateway ───────────────────────────────────────────
   channelGateway:
     scaBaseUrl: "https://minoa-bank.bjoroy.me"
-    imageTag: "1.4.24"
+    imageTag: "1.4.26"
 
   # ── FIFTH scheme trust ────────────────────────────────────────
   # This bank is a FIFTH participant (participant id = paymentEngine.bankId):
