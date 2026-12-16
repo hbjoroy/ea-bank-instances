@@ -39,3 +39,16 @@ bragd-rtgs-chart:
     port: 5432
     name: "bragd_rtgs"
     username: "bragd_rtgs"
+
+# Enable after applying sql/bragd.sql and provisioning a dedicated DSN Secret.
+fifth-instant:
+  enabled: false
+  role: bragd
+  nameOverride: fifth-instant-bragd
+  environment: prod
+  directoryConfigMap: fifth-instant-directory
+  rootsConfigMap: scheme-roots
+  bragd:
+    url: wss://fifth.bjoroy.me/v1/connect
+    signerSecret: bragd-rtgs-settlement-signer
+    databaseSecret: fifth-instant-bragd-db
