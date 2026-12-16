@@ -30,3 +30,16 @@ fifth-network:
 
   migration:
     enabled: true
+
+# Enable after publishing the relay chart/image and provisioning the gateway
+# directory, scheme roots and NATS Secret. Pin both images by digest.
+fifth-instant:
+  enabled: false
+  role: gateway
+  nameOverride: fifth-instant-gateway
+  environment: prod
+  directoryConfigMap: fifth-instant-directory
+  rootsConfigMap: scheme-roots
+  gateway:
+    natsSecret: fifth-instant-nats
+    tunnelNamespace: cloudflare
