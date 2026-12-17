@@ -9,3 +9,7 @@ dependencies:
   - name: fifth-network
     version: "0.2.5"
     repository: "oci://oci.bjoroy.me/fifth"
+  - name: fifth-instant
+    version: "0.1.0-rc.e3ddd14"
+    repository: "oci://oci.bjoroy.me/fifth"
+    condition: fifth-instant.enabled
