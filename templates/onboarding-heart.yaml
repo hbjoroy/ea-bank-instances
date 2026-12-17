@@ -1,0 +1,127 @@
+{{- if .Values.onboardingHeart.enabled }}
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: bragd-onboarding-heart
+spec:
+  secretName: bragd-onboarding-heart-tls
+  dnsNames:
+    - bragd-onboarding-heart.bragd-rtgs.svc
+  duration: 72h
+  renewBefore: 24h
+  usages: [digital signature, server auth]
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+    rotationPolicy: Always
+  issuerRef:
+    name: bragd-rtgs-participant-ca
+    kind: Issuer
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: bragd-onboarding-heart
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: bragd-onboarding-heart
+      app.kubernetes.io/instance: {{ .Release.Name }}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: bragd-api
+              app.kubernetes.io/instance: {{ .Release.Name }}
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: bragd-onboarding-definition
+              app.kubernetes.io/instance: {{ .Release.Name }}
+      ports:
+        - protocol: TCP
+          port: 3000
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: bragd-onboarding-definition
+data:
+  participant-profile-review.yaml: |
+{{ .Files.Get "files/bragd-onboarding.yaml" | indent 4 }}
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: bragd-onboarding-definition
+  annotations:
+    argocd.argoproj.io/hook: PostSync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation,HookSucceeded
+spec:
+  backoffLimit: 2
+  activeDeadlineSeconds: 120
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: bragd-onboarding-definition
+        app.kubernetes.io/instance: {{ .Release.Name }}
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: deploy-definition
+          image: docker.io/curlimages/curl:8.18.0
+          command: ["/bin/sh", "-ec"]
+          args:
+            - |
+              umask 077
+              printf 'Authorization: Bearer %s\n' "$(cat /adapter/token)" > /scratch/headers
+              curl --fail --silent --show-error --connect-timeout 5 --max-time 20 \
+                --retry 3 --retry-all-errors --cacert /trust/ca.crt \
+                --header @/scratch/headers --header 'Content-Type: text/plain' \
+                --data-binary @/definition/participant-profile-review.yaml \
+                https://bragd-onboarding-heart.bragd-rtgs.svc:3000/api/v2/definitions
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: adapter
+              mountPath: /adapter
+              readOnly: true
+            - name: trust
+              mountPath: /trust
+              readOnly: true
+            - name: definition
+              mountPath: /definition
+              readOnly: true
+            - name: scratch
+              mountPath: /scratch
+      volumes:
+        - name: adapter
+          secret:
+            secretName: bragd-onboarding-heart-adapter
+            items:
+              - key: token
+                path: token
+        - name: trust
+          secret:
+            secretName: bragd-rtgs-participant-ca
+            items:
+              - key: tls.crt
+                path: ca.crt
+        - name: definition
+          configMap:
+            name: bragd-onboarding-definition
+        - name: scratch
+          emptyDir:
+            medium: Memory
+{{- end }}

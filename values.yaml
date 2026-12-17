@@ -10,11 +10,20 @@ bragd-rtgs-chart:
       ISDA: https://payment-engine.isdalen.svc.cluster.local:8443
       MINO: https://payment-engine.minoa-bank.svc.cluster.local:8443
 
-  image:
-    repository: oci.bjoroy.me/bank/bragd-api
-    # Not read by the chart: the image follows the chart's appVersion
-    # (override with bragdApi.imageTag). Kept in step for readers.
-    tag: "0.4.1"
+  onboarding:
+    oidc:
+      enabled: false
+      issuer: https://identity.limani-parou.com/application/o/bragd-onboarding-test/
+      clientId: bragd-onboarding-test-4328fc4bfd7746bc9689fde9c545cf1f
+      publicOrigin: https://bragd-rtgs.bjoroy.me
+    heart:
+      enabled: false
+      apiUrl: https://bragd-onboarding-heart.bragd-rtgs.svc:3000
+      operatorScopeId: "60e9f2c6-6cbb-5d7c-81ad-33736b4c4c45"
+      starterId: "398bc5c9-6d7e-5e0d-b138-1b78e13079fe"
+      adapterSecretName: bragd-onboarding-heart-adapter
+      caSecretName: bragd-rtgs-participant-ca
+      caSecretKey: tls.crt
 
   service:
     port: 8095
@@ -53,3 +62,30 @@ fifth-instant:
     url: wss://fifth.bjoroy.me/v1/connect
     signerSecret: bragd-rtgs-settlement-signer
     databaseSecret: fifth-instant-bragd-db
+
+
+# Private process engine for the Bragd onboarding portal.
+onboardingHeart:
+  enabled: false
+  nameOverride: bragd-onboarding-heart
+  fullnameOverride: bragd-onboarding-heart
+  image:
+    repository: oci.bjoroy.me/heart/api
+    tag: "0.4.5"
+  service:
+    type: ClusterIP
+    port: 3000
+  apiTls:
+    existingSecret: bragd-onboarding-heart-tls
+  runtimeV2:
+    enabled: true
+    adapter:
+      credentialsSecret: bragd-onboarding-heart-adapter
+  database:
+    host: postgres-postgresql.database.svc.cluster.local
+    name: bragd_onboarding_heart
+    user: bragd_onboarding_heart
+    existingSecret: bragd-onboarding-heart-db
+    existingSecretKey: password
+  migrations:
+    enabled: false
