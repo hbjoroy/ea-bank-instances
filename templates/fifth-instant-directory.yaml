@@ -1,0 +1,9 @@
+{{- if (index .Values "fifth-instant" "enabled") }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ index .Values "fifth-instant" "directoryConfigMap" }}
+data:
+  directory.json: |
+    {"BRAGD":"","ISDA":"ISDABRXX","MINO":"MINOBRXX"}
+{{- end }}
