@@ -2,7 +2,7 @@ apiVersion: v2
 name: bragd-rtgs-instance
 description: Bragd Central Bank — RTGS/INST clearing service
 type: application
-version: 0.1.8
+version: 0.1.9
 appVersion: "0.5.0-rc.c6e0ba48bcee"
 
 dependencies:

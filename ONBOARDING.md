@@ -1,6 +1,6 @@
 # Shared Bragd onboarding acceptance
 
-The [Bragd portal](https://bragd-rtgs.bjoroy.me/onboarding/) uses the public OAuth client staged in [Bragd #6](https://github.com/hbjoroy/ea-bragd-rtgs/issues/6#issuecomment-7804814785). This release exercises the invitation, application, correction and approval workflow. Profile approval reserves identifiers inside Bragd. Participant registration and payment provisioning are a later release.
+The [OIDC stage](https://github.com/hbjoroy/ea-bank-instances/pull/62) adds the callback and sign-in to the shared installation. The [Bragd portal](https://bragd-rtgs.bjoroy.me/onboarding/) uses the public OAuth client staged in [Bragd #6](https://github.com/hbjoroy/ea-bragd-rtgs/issues/6#issuecomment-7804814785). This release exercises the invitation, application, correction and approval workflow. Profile approval reserves identifiers inside Bragd. Participant registration and payment provisioning are a later release.
 
 ## Prepare the Bragd namespace
 
@@ -24,7 +24,7 @@ The [Bragd portal](https://bragd-rtgs.bjoroy.me/onboarding/) uses the public OAu
 
 ## Sync and test
 
-After the prerequisites are verified, enable `bragd-rtgs-chart.onboarding.oidc.enabled`, `bragd-rtgs-chart.onboarding.heart.enabled` and `onboardingHeart.enabled` in the reviewed configuration. Perform a full Sync of the existing **bragd-rtgs** Argo CD application. The PostSync Job deploys the immutable profile-review definition. Bragd resolves and verifies that definition before starting cases, so no generated UUID needs to be copied into Git.
+After the prerequisites and the OIDC sign-in are verified, enable `bragd-rtgs-chart.onboarding.heart.enabled` and `onboardingHeart.enabled` in the reviewed configuration. Perform a full Sync of the existing **bragd-rtgs** Argo CD application. The PostSync Job deploys the immutable profile-review definition. Bragd resolves and verifies that definition before starting cases, so no generated UUID needs to be copied into Git.
 
 Check the running image digests, Ready certificates, HTTPS Heart readiness and PostSync result. Confirm the OIDC route initiates authorization and the callback is handled by the backend. The Authentik operator then enables admission for the designated test identities. Complete the [interactive identity checks](https://github.com/hbjoroy/ea-bragd-rtgs/blob/feat/participant-onboarding/docs/onboarding/authentik.md) and exercise one case through two correction rounds. Verify the existing mTLS and FITS clients can still reach their routes using their own credentials.
 

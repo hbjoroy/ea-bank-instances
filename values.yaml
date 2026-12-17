@@ -14,7 +14,7 @@ bragd-rtgs-chart:
 
   onboarding:
     oidc:
-      enabled: false
+      enabled: true
       issuer: https://identity.limani-parou.com/application/o/bragd-onboarding-test/
       clientId: bragd-onboarding-test-4328fc4bfd7746bc9689fde9c545cf1f
       publicOrigin: https://bragd-rtgs.bjoroy.me
