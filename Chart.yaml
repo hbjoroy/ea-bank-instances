@@ -10,6 +10,6 @@ dependencies:
     version: "0.4.1"
     repository: "oci://oci.bjoroy.me/bank"
   - name: fifth-instant
-    version: "0.1.0"
+    version: "0.1.0-rc.e3ddd14"
     repository: "oci://oci.bjoroy.me/fifth"
     condition: fifth-instant.enabled
