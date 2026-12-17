@@ -73,7 +73,7 @@ onboardingHeart:
   fullnameOverride: bragd-onboarding-heart
   image:
     repository: oci.bjoroy.me/heart/api
-    tag: "0.4.5"
+    tag: "0.4.5@sha256:47c1b34056922d44bb0d4d55a49009da5e7f39412fcf11fde42fe262f4ea0f46"
   service:
     type: ClusterIP
     port: 3000
