@@ -4,7 +4,7 @@ The [OIDC stage](https://github.com/hbjoroy/ea-bank-instances/pull/62) adds the 
 
 ## Prepare the Bragd namespace
 
-1. Use the verified Bragd 0.5.1 ARM64 image and chart from #63 and Heart app 0.4.5 with chart 0.8.5. Both images are pinned to their published manifest digests. Render this parent chart to verify the pins, the HTTPS Heart probes and the exact callback URI.
+1. Use the verified Bragd 0.5.2 ARM64 image and chart from #64 and Heart app 0.4.5 with chart 0.8.5. Both images are pinned to their published manifest digests. Render this parent chart to verify the pins, the HTTPS Heart probes and the exact callback URI.
 2. Confirm that the existing Bragd host routes the portal and callback paths to the Bragd service, preserves the incoming host and leaves HTTPS in front of the browser. Coordinate the interactive test window with the Authentik operator. Keep Authentik admission denied until the callback routes to this release.
 3. Provision the PostgreSQL database and login role `bragd_onboarding_heart` on the existing server. The dedicated role owns its database and can initialize the Heart schema. Deliver its password in key `password` of `bragd-onboarding-heart-db` in namespace `bragd-rtgs`. The Heart container applies its migrations on startup.
 4. Provision `bragd-onboarding-heart-adapter` in the same namespace. Provide one generated high-entropy service token in key `token`. Key `credentials.json` holds the Heart adapter entry below, using the same token. Keep actual credential values in the cluster's authorized secret store.

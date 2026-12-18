@@ -11,9 +11,10 @@ bragd-rtgs-chart:
       MINO: https://payment-engine.minoa-bank.svc.cluster.local:8443
 
   bragdApi:
-    imageTag: "0.5.1@sha256:37711ab8b2d3ca9dc2a4afc6bb4409d91a03044380bbc3ae478a3ba9706769c6"
+    imageTag: "0.5.2@sha256:2a0a5d26db754d5d080da30879b0efa38d9a19de1cd7eb2e4ac067e6fa060ccb"
   onboarding:
     oidc:
+      refreshTokens: true
       enabled: true
       issuer: https://identity.limani-parou.com/application/o/bragd-onboarding-test/
       clientId: bragd-onboarding-test-4328fc4bfd7746bc9689fde9c545cf1f
