@@ -75,17 +75,24 @@ bjoroy-bank:
 
   # ── FIFTH scheme trust ────────────────────────────────────────
   # This bank is a FIFTH participant (participant id = paymentEngine.bankId):
-  # mTLS with Bragd on 8443, booking only on signed settlement outcomes.
+  # Participant certificates authenticate the Heart worker and sign FIFTH payments.
   schemeTrust:
     enabled: true
 
   # ── Payment Engine (interbank) ────────────────────────────────
   paymentEngine:
-    centralBankUrl: "https://bragd-rtgs-bragd-api.bragd-rtgs.svc.cluster.local:8443"
     bankId: "MINO"
     bankSortCodes: "3188,3606,3607,3608,3609,3610"
     nostroScheme: "bragd"
-    imageTag: "1.4.52@sha256:a6e5192b79be789062c909da84d1fc7da0e86a0f61f2e95a5072574ed82c0dd5"
+    imageTag: "1.4.53@sha256:e82ea3175241c57ed5b95e2fe6a75b164e64cac5f541a109ea040101c1882687"
+
+  # Use the same signed FIFTH protocol over private WSS.
+  fifthInstant:
+    enabled: true
+    environment: prod
+    image: "oci.bjoroy.me/fifth/fifth-instant:0.2.7-rc.e866b98@sha256:594996d27bd0217e6804924bb43e04b26204f98decced0c654a6c4212c13f36e"
+    url: "wss://fifth-instant-gateway.fifth-network.svc.cluster.local:8443/v1/connect"
+    membersUrl: "http://bragd-rtgs-bragd-api.bragd-rtgs.svc.cluster.local:8095/api/v1/fifth/directory"
 
   # ── RTP Service Provider ────────────────────────────────────
   rtpSpApi:
