@@ -14,7 +14,7 @@ bragd-rtgs-chart:
     enabled: true
     image: "oci.bjoroy.me/fifth/fifth-instant:0.2.7-rc.e866b98@sha256:594996d27bd0217e6804924bb43e04b26204f98decced0c654a6c4212c13f36e"
   bragdApi:
-    imageTag: "0.6.0@sha256:f598e866c070c026dfd1924137f06f4ecc6a5ec32ded7606ab1cb31d24392de4"
+    imageTag: "0.7.0@sha256:e26990b9ad0948706893574e10e3ed4ee0504f705f2a13fbcbd4d5df0d6b527c"
   onboarding:
     managerOnboarding: true
     oidc:
@@ -31,6 +31,9 @@ bragd-rtgs-chart:
       adapterSecretName: bragd-onboarding-heart-adapter
       caSecretName: bragd-rtgs-participant-ca
       caSecretKey: tls.crt
+      worker:
+        url: https://bragd-onboarding-heart.bragd-rtgs.svc:3001
+        clientSecretName: bragd-onboarding-heart-worker-client
 
   service:
     port: 8095
@@ -78,6 +81,14 @@ onboardingHeart:
     enabled: true
     adapter:
       credentialsSecret: bragd-onboarding-heart-adapter
+    externalJobs:
+      newWorkEnabled: true
+      port: 3001
+      credentialsConfigMap: bragd-onboarding-heart-worker-credentials
+      tls:
+        existingSecret: bragd-onboarding-heart-worker-tls
+        clientCaSecret: bragd-onboarding-heart-worker-ca
+        clientCaSecretKey: tls.crt
   database:
     host: bragd-heart-db
     name: bragd_onboarding_heart
