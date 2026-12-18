@@ -1,0 +1,12 @@
+{
+  "namespace": "bragd-onboarding",
+  "name": "payment-verification",
+  "version": "1.0.0",
+  "runtime": "v2",
+  "description": "The applicant reconciles settled BRG transfers for every approved direction against the bank ledger.",
+  "nodes": {
+    "start": {"type":"start","next":"confirm-payments"},
+    "confirm-payments": {"type":"user-task","candidate_role":"applicant-representative","scope_metadata_key":"application_id","next":"verified"},
+    "verified": {"type":"end"}
+  }
+}

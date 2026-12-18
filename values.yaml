@@ -1,8 +1,8 @@
 # Bragd Central Bank (RTGS/INST) — instance overrides
 
 bragd-rtgs-chart:
-  # FIFTH scheme trust: banks reach the clearing routes only over mTLS on
-  # 8443, Bragd delivers only to a bank that proves who it is, and settlement
+  # FIFTH scheme trust: legacy clearing uses mTLS on
+  # 8443. The new bridge connects via private WSS on 8443. Settlement
   # outcomes are signed.
   schemeTrust:
     enabled: true
@@ -10,8 +10,11 @@ bragd-rtgs-chart:
       ISDA: https://payment-engine.isdalen.svc.cluster.local:8443
       MINO: https://payment-engine.minoa-bank.svc.cluster.local:8443
 
+  fifthBridge:
+    enabled: true
+    image: "oci.bjoroy.me/fifth/fifth-instant:0.2.7-rc.e866b98@sha256:594996d27bd0217e6804924bb43e04b26204f98decced0c654a6c4212c13f36e"
   bragdApi:
-    imageTag: "0.5.3@sha256:95b821096d70a171d64349f4e1acebd014e8cdc039a83f35c5027508b08a65bb"
+    imageTag: "0.6.0@sha256:f598e866c070c026dfd1924137f06f4ecc6a5ec32ded7606ab1cb31d24392de4"
   onboarding:
     managerOnboarding: true
     oidc:
@@ -51,22 +54,7 @@ bragd-rtgs-chart:
     host: "postgres-postgresql.database.svc.cluster.local"
     port: 5432
     name: "bragd_rtgs"
-    username: "bragd_rtgs"
-
-# Enable after applying sql/bragd.sql and provisioning a dedicated DSN Secret.
-fifth-instant:
-  image: oci.bjoroy.me/fifth/fifth-instant:0.2.7-rc.e3ddd14@sha256:a553e15f690f4791ce3d531acac44032da5423aa24c73f2e092dca194ba3bbb4
-  enabled: false
-  role: bragd
-  nameOverride: fifth-instant-bragd
-  environment: prod
-  directoryConfigMap: fifth-instant-directory
-  rootsConfigMap: scheme-roots
-  bragd:
-    url: wss://fifth.bjoroy.me/v1/connect
-    signerSecret: bragd-rtgs-settlement-signer
-    databaseSecret: fifth-instant-bragd-db
-
+    user: "bragd_rtgs"
 
 # Private process engine for the Bragd onboarding portal.
 heartStore:
