@@ -1,0 +1,83 @@
+{{- if and .Values.onboardingHeart.enabled .Values.heartStore.enabled }}
+{{- range $name := list "bragd-onboarding-heart-db" "bragd-onboarding-heart-adapter" }}
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: {{ $name }}
+  annotations:
+    argocd.argoproj.io/sync-wave: "-5"
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=true
+type: Opaque
+{{- end }}
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: bragd-heart-init
+  annotations:
+    argocd.argoproj.io/sync-wave: "-5"
+automountServiceAccountToken: false
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: bragd-heart-init
+  annotations:
+    argocd.argoproj.io/sync-wave: "-5"
+rules:
+  - apiGroups: [""]
+    resources: ["secrets"]
+    verbs: ["get", "patch"]
+    resourceNames: ["bragd-onboarding-heart-db", "bragd-onboarding-heart-adapter"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: bragd-heart-init
+  annotations:
+    argocd.argoproj.io/sync-wave: "-5"
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: bragd-heart-init
+subjects:
+  - kind: ServiceAccount
+    name: bragd-heart-init
+    namespace: {{ .Release.Namespace }}
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: bragd-heart-init
+  annotations:
+    argocd.argoproj.io/hook: Sync
+    argocd.argoproj.io/sync-wave: "-4"
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation,HookSucceeded
+spec:
+  activeDeadlineSeconds: 180
+  backoffLimit: 3
+  template:
+    spec:
+      serviceAccountName: bragd-heart-init
+      automountServiceAccountToken: true
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: initialize
+          image: docker.io/library/python:3.13-alpine@sha256:8451adc2cf05f2fb0c76ef80e3a9f9b6866b1d20137f6d39e9dc955c41cb7f56
+          command: ["python3", "-IB", "-c"]
+          args:
+            - |
+{{ .Files.Get "files/bootstrap-heart.py" | indent 14 }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+{{- end }}

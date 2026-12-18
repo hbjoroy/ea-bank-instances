@@ -1,31 +1,28 @@
-# Shared Bragd onboarding acceptance
+# Onboard a bank in Bragd
 
-The [OIDC stage](https://github.com/hbjoroy/ea-bank-instances/pull/62) adds the callback and sign-in to the shared installation. The [Bragd portal](https://bragd-rtgs.bjoroy.me/onboarding/) uses the public OAuth client staged in [Bragd #6](https://github.com/hbjoroy/ea-bragd-rtgs/issues/6#issuecomment-7804814785). This release exercises the invitation, application, correction and approval workflow. Profile approval reserves identifiers inside Bragd. Participant registration and payment provisioning are a later release.
+## Deploy once
 
-## Prepare the Bragd namespace
+In Argo CD open **bragd-rtgs** and run a **full Sync** of the `bragd-rtgs` branch. Leave all resources selected so the hooks run. Wait for **Succeeded** and **Healthy**, including the `bragd-onboarding-definition` PostSync job. Successful hooks disappear from the resource tree. Bragd 0.5.3 uses the existing Authentik public client, callback and session refresh. No extra sign-in configuration, manual SQL or token exchange is required.
 
-1. Use the verified Bragd 0.5.2 ARM64 image and chart from #64 and Heart app 0.4.5 with chart 0.8.5. Both images are pinned to their published manifest digests. Render this parent chart to verify the pins, the HTTPS Heart probes and the exact callback URI.
-2. Confirm that the existing Bragd host routes the portal and callback paths to the Bragd service, preserves the incoming host and leaves HTTPS in front of the browser. Coordinate the interactive test window with the Authentik operator. Keep Authentik admission denied until the callback routes to this release.
-3. Provision the PostgreSQL database and login role `bragd_onboarding_heart` on the existing server. The dedicated role owns its database and can initialize the Heart schema. Deliver its password in key `password` of `bragd-onboarding-heart-db` in namespace `bragd-rtgs`. The Heart container applies its migrations on startup.
-4. Provision `bragd-onboarding-heart-adapter` in the same namespace. Provide one generated high-entropy service token in key `token`. Key `credentials.json` holds the Heart adapter entry below, using the same token. Keep actual credential values in the cluster's authorized secret store.
+## Use one manager account
 
-```json
-[
-  {
-    "id": "bragd-onboarding",
-    "token": "<same value as the token key>",
-    "namespaces": ["bragd-onboarding"],
-    "force_release": false
-  }
-]
-```
+1. Open the [portal](https://bragd-rtgs.bjoroy.me/onboarding/) and check for **Signed in as Participant Manager**.
+2. Select **Onboard a bank myself**, enter **New bank name** and choose **Start application**. If you already made a code, use **Have a code? Claim an invitation** instead. An unused, unexpired code from that same manager works. A previously rejected claim did not consume it.
+3. Fill in the contacts, participant ID, BIC8, sort codes, test window and requested services. Select **Save draft**, then **Submit saved application**.
+4. When Heart offers the review, select **Claim task** and **Approve profile**. If you request changes, complete the correction and resubmit the saved profile for a new review.
+5. Check that the profile is approved and the identifiers are reserved. Payment activation, funding and live routing remain separate.
 
-5. Confirm the existing `bragd-rtgs-participant-ca` Issuer is ready and its public certificate is available as `tls.crt` in the corresponding Secret. Heart receives its own server certificate for `bragd-onboarding-heart.bragd-rtgs.svc`. Bragd and the definition Job mount only the public CA certificate.
+This demo enables `bragd-rtgs-chart.onboarding.managerOnboarding`. Only a current manager working on their own self-granted application can do both jobs. If someone else claims the invitation, the usual confirmation and independent review rules apply.
 
-## Sync and test
+## What Sync creates
 
-After the prerequisites and the OIDC sign-in are verified, enable `bragd-rtgs-chart.onboarding.heart.enabled` and `onboardingHeart.enabled` in the reviewed configuration. Perform a full Sync of the existing **bragd-rtgs** Argo CD application. The PostSync Job deploys the immutable profile-review definition. Bragd resolves and verifies that definition before starting cases, so no generated UUID needs to be copied into Git.
+- The `bragd-heart-init` job generates the PostgreSQL passwords and a token scoped to the `bragd-onboarding` Heart namespace. Its service account can only get and patch `bragd-onboarding-heart-db` and `bragd-onboarding-heart-adapter`. It validates and reuses existing credentials. Secret values stay inside Kubernetes.
+- PostgreSQL 17 runs privately on the 2 GiB Longhorn claim `bragd-heart-data`. Heart 0.4.5 (chart 0.8.5) migrates its own database as the non-superuser owner. The existing Bragd database configuration stays in place. This demo uses a single database instance with no separate backup job.
+- The existing `bragd-rtgs-participant-ca` Issuer signs the internal Heart HTTPS certificate. Network policies limit Heart ingress to Bragd and the definition job, and database ingress to Heart. Enforcement depends on the cluster network plugin.
+- PostSync installs [the profile review workflow](files/bragd-onboarding.yaml). Repeating Sync with the same definition reuses it.
 
-Check the running image digests, Ready certificates, HTTPS Heart readiness and PostSync result. Confirm the OIDC route initiates authorization and the callback is handled by the backend. The Authentik operator then enables admission for the designated test identities. Complete the [interactive identity checks](https://github.com/hbjoroy/ea-bragd-rtgs/blob/master/docs/onboarding/authentik.md) and exercise one case through two correction rounds. Verify the existing mTLS and FITS clients can still reach their routes using their own credentials.
+## Recovery
 
-If the callback or role tests fail, deny new Authentik access, invalidate affected sessions and pause case intake. If the workflow is already in use, reconcile pending commands and preserve its database while restoring compatible configuration.
+For a stalled Sync, inspect the first failing resource in Argo CD. Check the initializer job, Longhorn claim binding, PostgreSQL readiness, certificate status and the definition job in that order. Correct the failed dependency and repeat a full Sync. Keep both Secrets and the data claim together. Regenerating passwords on an existing volume breaks database access.
+
+To end self-review, turn off `managerOnboarding` after closing any affected cases. For a full rollback, pause submissions, preserve the database and Secrets, reconcile pending Heart work, then restore the previous Bragd 0.5.2 configuration from `26d6ed0` without pruning. Workflows need Heart to resume.

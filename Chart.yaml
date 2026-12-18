@@ -3,11 +3,11 @@ name: bragd-rtgs-instance
 description: Bragd Central Bank — RTGS/INST clearing service
 type: application
 version: 0.1.11
-appVersion: "0.5.2"
+appVersion: "0.5.3"
 
 dependencies:
   - name: bragd-rtgs-chart
-    version: "0.5.2"
+    version: "0.5.3"
     repository: "oci://oci.bjoroy.me/bank"
   - name: fifth-instant
     version: "0.1.0-rc.e3ddd14"
