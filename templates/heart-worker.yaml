@@ -1,0 +1,91 @@
+{{- if .Values.onboardingHeart.enabled }}
+{{- $worker := .Values.onboardingHeart.runtimeV2.externalJobs }}
+{{- if $worker.credentialsConfigMap }}
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: bragd-onboarding-heart-worker-selfsigned
+spec:
+  selfSigned: {}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: bragd-onboarding-heart-worker-ca
+spec:
+  secretName: {{ $worker.tls.clientCaSecret }}
+  commonName: bragd-onboarding-heart-worker-ca
+  isCA: true
+  duration: 87600h
+  renewBefore: 2160h
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+    encoding: PKCS8
+    rotationPolicy: Never
+  issuerRef:
+    name: bragd-onboarding-heart-worker-selfsigned
+    kind: Issuer
+---
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: bragd-onboarding-heart-worker-ca
+spec:
+  ca:
+    secretName: {{ $worker.tls.clientCaSecret }}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: bragd-onboarding-heart-worker-tls
+spec:
+  secretName: {{ $worker.tls.existingSecret }}
+  dnsNames:
+    - bragd-onboarding-heart.bragd-rtgs.svc
+  duration: 72h
+  renewBefore: 24h
+  usages: [digital signature, server auth]
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+    encoding: PKCS8
+    rotationPolicy: Always
+  issuerRef:
+    name: bragd-rtgs-participant-ca
+    kind: Issuer
+---
+{{- $identity := "spiffe://bjoroy.me/ns/bragd-rtgs/sa/bragd-onboarding-worker" }}
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: bragd-onboarding-heart-worker-client
+spec:
+  secretName: {{ index .Values "bragd-rtgs-chart" "onboarding" "heart" "worker" "clientSecretName" }}
+  uris:
+    - {{ $identity }}
+  duration: 72h
+  renewBefore: 24h
+  usages: [digital signature, client auth]
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+    encoding: PKCS8
+    rotationPolicy: Always
+  issuerRef:
+    name: bragd-onboarding-heart-worker-ca
+    kind: Issuer
+---
+{{- $grants := list }}
+{{- range list "bragd-reserve" "bragd-provision" "bragd-activate" "bragd-start-verification" "bragd-check-evidence" "bragd-finish" }}
+{{- $grants = append $grants (dict "namespace" "bragd-onboarding" "task_type" . "contract_version" 1) }}
+{{- end }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ $worker.credentialsConfigMap }}
+data:
+  credentials.json: |
+    {{- dict "principals" (list (dict "principal_id" "bragd-onboarding-worker" "certificate_identities" (list $identity) "grants" $grants)) | toPrettyJson | nindent 4 }}
+{{- end }}
+{{- end }}

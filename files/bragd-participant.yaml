@@ -1,0 +1,144 @@
+{
+  "namespace": "bragd-onboarding",
+  "name": "participant-onboarding",
+  "version": "1.0.0",
+  "runtime": "v2",
+  "description": "Review, reserve, provision and activate a participant. Finish only after a verified payment check.",
+  "nodes": {
+    "start": {
+      "type": "start",
+      "next": "review"
+    },
+    "review": {
+      "type": "user-task",
+      "candidate_role": "participant-manager",
+      "scope_metadata_key": "operator_scope_id",
+      "next": "decision"
+    },
+    "decision": {
+      "type": "gate",
+      "conditions": [
+        {
+          "when": "return results[\"review\"].value.outcome == \"changes\"",
+          "next": "correct"
+        },
+        {
+          "when": "return results[\"review\"].value.outcome == \"approve\"",
+          "next": "reserve"
+        }
+      ],
+      "default": "declined"
+    },
+    "declined": {
+      "type": "end"
+    },
+    "correct": {
+      "type": "user-task",
+      "candidate_role": "applicant-representative",
+      "scope_metadata_key": "application_id",
+      "next": "review"
+    },
+    "reserve": {
+      "type": "external-task",
+      "task_type": "bragd-reserve",
+      "contract_version": 1,
+      "input_keys": [
+        "application_id"
+      ],
+      "next": "reserved"
+    },
+    "reserved": {
+      "type": "gate",
+      "conditions": [
+        {
+          "when": "return results[\"reserve\"].value.outcome == \"reserved\"",
+          "next": "register-key"
+        }
+      ],
+      "default": "correct"
+    },
+    "register-key": {
+      "type": "user-task",
+      "candidate_role": "applicant-representative",
+      "scope_metadata_key": "application_id",
+      "next": "provision"
+    },
+    "provision": {
+      "type": "external-task",
+      "task_type": "bragd-provision",
+      "contract_version": 1,
+      "input_keys": [
+        "application_id"
+      ],
+      "next": "provisioned"
+    },
+    "provisioned": {
+      "type": "gate",
+      "conditions": [
+        {
+          "when": "return results[\"provision\"].value.outcome == \"provisioned\"",
+          "next": "authorize"
+        }
+      ],
+      "default": "register-key"
+    },
+    "authorize": {
+      "type": "user-task",
+      "candidate_role": "participant-manager",
+      "scope_metadata_key": "operator_scope_id",
+      "next": "activate"
+    },
+    "activate": {
+      "type": "external-task",
+      "task_type": "bragd-activate",
+      "contract_version": 1,
+      "input_keys": [
+        "application_id"
+      ],
+      "next": "start-verification"
+    },
+    "start-verification": {
+      "type": "external-task",
+      "task_type": "bragd-start-verification",
+      "contract_version": 1,
+      "input_keys": [
+        "application_id"
+      ],
+      "next": "await-verification"
+    },
+    "await-verification": {
+      "type": "user-task",
+      "candidate_role": "bragd-verification-adapter",
+      "scope_metadata_key": "application_id",
+      "next": "verification-result"
+    },
+    "verification-result": {
+      "type": "gate",
+      "conditions": [
+        {
+          "when": "return results[\"await-verification\"].value.outcome == \"verified\"",
+          "next": "finish"
+        }
+      ],
+      "default": "resolve-exception"
+    },
+    "resolve-exception": {
+      "type": "user-task",
+      "candidate_role": "participant-manager",
+      "scope_metadata_key": "operator_scope_id",
+      "next": "start-verification"
+    },
+    "finish": {
+      "type": "external-task",
+      "task_type": "bragd-finish",
+      "contract_version": 1,
+      "input_keys": [
+        "application_id"
+      ],
+      "next": "onboarded"
+    },
+    "onboarded": {
+      "type": "end"
+    }
+  }
+}

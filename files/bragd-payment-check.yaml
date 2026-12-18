@@ -1,0 +1,61 @@
+{
+  "namespace": "bragd-onboarding",
+  "name": "payment-verification",
+  "version": "2.0.0",
+  "runtime": "v2",
+  "description": "Check settlement in each approved direction and obtain the representative\u2019s ledger decision.",
+  "nodes": {
+    "start": {
+      "type": "start",
+      "next": "arrange-payments"
+    },
+    "arrange-payments": {
+      "type": "user-task",
+      "candidate_role": "applicant-representative",
+      "scope_metadata_key": "application_id",
+      "next": "check-evidence"
+    },
+    "check-evidence": {
+      "type": "external-task",
+      "task_type": "bragd-check-evidence",
+      "contract_version": 1,
+      "input_keys": [
+        "application_id",
+        "verification_id"
+      ],
+      "next": "evidence-ready"
+    },
+    "evidence-ready": {
+      "type": "gate",
+      "conditions": [
+        {
+          "when": "return results[\"check-evidence\"].value.outcome == \"complete\"",
+          "next": "confirm-payments"
+        }
+      ],
+      "default": "arrange-payments"
+    },
+    "confirm-payments": {
+      "type": "user-task",
+      "candidate_role": "applicant-representative",
+      "scope_metadata_key": "application_id",
+      "next": "ledger-match"
+    },
+    "ledger-match": {
+      "type": "gate",
+      "conditions": [
+        {
+          "when": "return results[\"confirm-payments\"].value.outcome == \"matched\"",
+          "next": "verified"
+        }
+      ],
+      "default": "exception"
+    },
+    "verified": {
+      "type": "end"
+    },
+    "exception": {
+      "type": "end"
+    }
+  }
+}

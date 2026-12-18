@@ -1,4 +1,5 @@
 {{- if .Values.onboardingHeart.enabled }}
+{{- $worker := .Values.onboardingHeart.runtimeV2.externalJobs }}
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
@@ -43,6 +44,16 @@ spec:
       ports:
         - protocol: TCP
           port: 3000
+    {{- if $worker.credentialsConfigMap }}
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: bragd-api
+              app.kubernetes.io/instance: {{ .Release.Name }}
+      ports:
+        - protocol: TCP
+          port: {{ $worker.port }}
+    {{- end }}
 ---
 apiVersion: v1
 kind: ConfigMap
@@ -55,6 +66,10 @@ data:
 {{ .Files.Get "files/bragd-activation.yaml" | indent 4 }}
   payment-verification.yaml: |
 {{ .Files.Get "files/bragd-verification.yaml" | indent 4 }}
+  participant-onboarding.yaml: |
+{{ .Files.Get "files/bragd-participant.yaml" | indent 4 }}
+  payment-verification-v2.yaml: |
+{{ .Files.Get "files/bragd-payment-check.yaml" | indent 4 }}
 ---
 apiVersion: batch/v1
 kind: Job
@@ -85,11 +100,18 @@ spec:
         - name: deploy-definition
           image: docker.io/curlimages/curl:8.18.0@sha256:d94d07ba9e7d6de898b6d96c1a072f6f8266c687af78a74f380087a0addf5d17
           command: ["/bin/sh", "-ec"]
+          env:
+            - name: PUBLISH_WORKER_DEFINITIONS
+              value: {{ $worker.newWorkEnabled | quote }}
           args:
             - |
               umask 077
               printf 'Authorization: Bearer %s\n' "$(cat /adapter/token)" > /scratch/headers
-              for definition in participant-profile-review participant-activation payment-verification; do
+              set -- participant-profile-review participant-activation payment-verification
+              if [ "$PUBLISH_WORKER_DEFINITIONS" = true ]; then
+                set -- "$@" payment-verification-v2 participant-onboarding
+              fi
+              for definition in "$@"; do
                 curl --fail --silent --show-error --connect-timeout 5 --max-time 20 \
                   --retry 3 --retry-all-errors --cacert /trust/ca.crt \
                   --header @/scratch/headers --header 'Content-Type: text/plain' \
