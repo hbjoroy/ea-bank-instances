@@ -33,7 +33,7 @@ fifth-network:
 
 # FIFTH gateway with pod-local NATS and the existing scheme trust bundle.
 fifth-instant:
-  image: oci.bjoroy.me/fifth/fifth-instant:0.2.7-rc.87d92e5@sha256:a553e15f690f4791ce3d531acac44032da5423aa24c73f2e092dca194ba3bbb4
+  image: oci.bjoroy.me/fifth/fifth-instant:0.2.7-rc.e866b98@sha256:594996d27bd0217e6804924bb43e04b26204f98decced0c654a6c4212c13f36e
   enabled: true
   role: gateway
   nameOverride: fifth-instant-gateway
@@ -41,5 +41,7 @@ fifth-instant:
   directoryConfigMap: fifth-instant-directory
   rootsConfigMap: scheme-roots
   gateway:
+    internalTls: true
+    membersUrl: http://bragd-rtgs-bragd-api.bragd-rtgs.svc.cluster.local:8095/api/v1/fifth/directory
     natsImage: docker.io/library/nats:2.15.4-alpine@sha256:fa092d225d8f01cf6a2e8dd0cb51f2dc9457a4cabc47996c18eb1c0bd79aa523
     tunnelNamespace: cloudflare

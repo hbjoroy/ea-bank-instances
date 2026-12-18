@@ -2,7 +2,7 @@ apiVersion: v2
 name: fifth-network-instance
 description: FIFTH Network — shared financial infrastructure
 type: application
-version: 0.1.5
+version: 0.1.6
 appVersion: "0.2.5"
 
 dependencies:
@@ -10,6 +10,6 @@ dependencies:
     version: "0.2.5"
     repository: "oci://oci.bjoroy.me/fifth"
   - name: fifth-instant
-    version: "0.1.1-rc.87d92e5"
+    version: "0.2.0-rc.e866b98"
     repository: "oci://oci.bjoroy.me/fifth"
     condition: fifth-instant.enabled
