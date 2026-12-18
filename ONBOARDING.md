@@ -1,10 +1,14 @@
-# Bragd 0.8.1 onboarding and bank cutover
+# Bragd 0.8.2 onboarding and bank cutover
 
 [Business process and task guide](https://github.com/hbjoroy/ea-bragd-rtgs/blob/master/docs/onboarding/README.md) · [Independent bank connector](https://github.com/hbjoroy/fifth-network/blob/feat/fifth-v1/relay/docs/activation.md)
 
-## Try the process viewer
+## Sync Bragd and check signing key registration
 
-For an existing 0.8.0 installation, run a full **Sync** of **bragd-rtgs**, including hooks. Wait for **Healthy** and **Succeeded**. The upgrade keeps the same database schema, Heart definitions, Authentik settings and FIFTH configuration.
+For an existing 0.8.0 or 0.8.1 installation, run a full **Sync** of **bragd-rtgs**, including hooks. Wait for **Healthy** and **Succeeded**. The upgrade keeps the same database schema, Heart definitions, Authentik settings and FIFTH configuration.
+
+As the representative, open an approved application awaiting **Register the bank’s signing key**. Check that the form offers a setup file, operator handoff and instructions for existing tools. You can check the form without creating a new key or submitting anything. Existing banks keep their keys. See the [registration guide](https://github.com/hbjoroy/ea-bragd-rtgs/blob/7e11cadae1a618c72d3b7947c5e2fdd2dfc17009/docs/onboarding/README.md#register-the-banks-signing-key).
+
+## Try the process viewer
 
 Reload the [onboarding portal](https://bragd-rtgs.bjoroy.me/onboarding/), open a submitted application and choose **View process**. Open **Case data** on an earlier visit and choose **Result** or **Changes**. Viewer 0.3.1 includes automated results here. Use **Go to latest** to return to the latest step. **Open task** should take the authorized user to the form without claiming the task. Closing the viewer should stop polling. For a completed bank, use the selector to inspect individual payment attempts. Older applications show their original profile review.
 
@@ -14,8 +18,8 @@ Reload the [onboarding portal](https://bragd-rtgs.bjoroy.me/onboarding/), open a
 
 If the earlier FIFTH cutover is still pending, sync **fifth-network** first and wait for the internal gateway certificate and gateway deployment to be healthy. The next full **bragd-rtgs** Sync includes the Bragd 0.6 changes and SQL migrations. No intermediate 0.6 installation is necessary. Keep new submissions paused until the old Bragd pod has terminated and PostSync has finished.
 
-1. Confirm the Bragd API image digest and chart 0.8.1 are available. Verify the Bragd and Heart databases have a recoverable backup before the application upgrade.
-2. Run a full Argo CD **Sync** of **bragd-rtgs** with chart 0.8.1. Include hooks. Wait for both deployments and the worker CA, client and server certificates to become Ready. The `bragd-onboarding-definition` PostSync job publishes all five definitions. The worker-based payment verification definition is published before the new parent. Successful hooks disappear. Wait for Sync completion before opening a new case.
+1. Confirm the Bragd API image digest and chart 0.8.2 are available. Verify the Bragd and Heart databases have a recoverable backup before the application upgrade.
+2. Run a full Argo CD **Sync** of **bragd-rtgs** with chart 0.8.2. Include hooks. Wait for both deployments and the worker CA, client and server certificates to become Ready. The `bragd-onboarding-definition` PostSync job publishes all five definitions. The worker-based payment verification definition is published before the new parent. Successful hooks disappear. Wait for Sync completion before opening a new case.
 3. Confirm the private Heart Service exposes port 3000 for the scoped adapter and port 3001 for the mutual TLS worker connection. Heart authenticates worker requests as `bragd-onboarding-worker` and grants contract 1 of the six Bragd tasks in `bragd-onboarding`. Only the Bragd API pod can reach the worker listener under the Heart ingress policy. Confirm policy enforcement in the cluster and that Heart remains absent from public ingress.
 4. Start a new demo case and follow the task guide. Test a missing settlement direction and then reconcile both qualifying directions against the bank ledger. Check that Heart advances the parent once and Bragd records the verified membership. Resume an existing case on its original definitions to verify the upgrade path.
 
@@ -50,6 +54,6 @@ The API records enrollment, authorization and ledger decisions under the acting 
 
 For a stalled Sync, inspect the first failing resource in Argo CD. Check the initializer job, Longhorn claim binding, PostgreSQL readiness, certificate status and the definition job in that order. Correct the failed dependency and repeat a full Sync. Keep both Secrets and the data claim together. Regenerating passwords on an existing volume breaks database access.
 
-To suspend new worker-based cases, stop submissions at the portal before syncing with `onboardingHeart.runtimeV2.externalJobs.newWorkEnabled` set to `false`. The hook skips the two worker-based definitions while admission is off. Retain the Bragd 0.8.1 image, both Heart ports, credentials, grants and definitions so accepted jobs can finish. This gate also blocks starts into the worker-based payment child, so check for parent cases that still need to start or retry payment verification before draining. Restore admission when ready to resume starts.
+To suspend new worker-based cases, stop submissions at the portal before syncing with `onboardingHeart.runtimeV2.externalJobs.newWorkEnabled` set to `false`. The hook skips the two worker-based definitions while admission is off. Retain the Bragd 0.8.2 image, both Heart ports, credentials, grants and definitions so accepted jobs can finish. This gate also blocks starts into the worker-based payment child, so check for parent cases that still need to start or retry payment verification before draining. Restore admission when ready to resume starts.
 
 If the new payment path fails, pause transfers. Record the original IDs and reconcile unsettled work before reverting both bank branches together. Keep Bragd and FIFTH available for recovery. Preserve the database, signing material, membership records and pending Heart tasks. Avoid downgrading the Bragd API against a migrated database without checking migration compatibility.
