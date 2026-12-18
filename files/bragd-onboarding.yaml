@@ -1,0 +1,62 @@
+{
+  "namespace": "bragd-onboarding",
+  "name": "participant-profile-review",
+  "version": "1.0.0",
+  "runtime": "v2",
+  "description": "Review profile revisions for a new Bragd participant without enabling payment traffic.",
+  "nodes": {
+    "start": {
+      "type": "start",
+      "next": "review"
+    },
+    "review": {
+      "type": "user-task",
+      "candidate_role": "participant-manager",
+      "scope_metadata_key": "operator_scope_id",
+      "next": "decision"
+    },
+    "decision": {
+      "type": "gate",
+      "conditions": [
+        {
+          "when": "return results[\"review\"].value.outcome == \"changes\"",
+          "next": "correct"
+        },
+        {
+          "when": "return results[\"review\"].value.outcome == \"approve\"",
+          "next": "approved"
+        },
+        {
+          "when": "return results[\"review\"].value.outcome == \"decline\"",
+          "next": "declined"
+        }
+      ],
+      "default": "unexpected-review-result"
+    },
+    "correct": {
+      "type": "user-task",
+      "candidate_role": "applicant-representative",
+      "scope_metadata_key": "application_id",
+      "next": "check-correction"
+    },
+    "check-correction": {
+      "type": "gate",
+      "conditions": [
+        {
+          "when": "return results[\"correct\"].value.outcome == \"resubmit\"",
+          "next": "review"
+        }
+      ],
+      "default": "unexpected-review-result"
+    },
+    "approved": {
+      "type": "end"
+    },
+    "declined": {
+      "type": "end"
+    },
+    "unexpected-review-result": {
+      "type": "end"
+    }
+  }
+}
