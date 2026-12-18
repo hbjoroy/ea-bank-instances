@@ -11,7 +11,7 @@ bragd-rtgs-chart:
       MINO: https://payment-engine.minoa-bank.svc.cluster.local:8443
 
   bragdApi:
-    imageTag: "0.5.0-rc.c6e0ba48bcee@sha256:1ee06b6f5988fcc5d5a8b9b8c42a6fd513519e21ec79d8afb2cc19d79ebfde53"
+    imageTag: "0.5.1@sha256:37711ab8b2d3ca9dc2a4afc6bb4409d91a03044380bbc3ae478a3ba9706769c6"
   onboarding:
     oidc:
       enabled: true
