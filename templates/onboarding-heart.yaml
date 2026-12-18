@@ -51,6 +51,10 @@ metadata:
 data:
   participant-profile-review.yaml: |
 {{ .Files.Get "files/bragd-onboarding.yaml" | indent 4 }}
+  participant-activation.yaml: |
+{{ .Files.Get "files/bragd-activation.yaml" | indent 4 }}
+  payment-verification.yaml: |
+{{ .Files.Get "files/bragd-verification.yaml" | indent 4 }}
 ---
 apiVersion: batch/v1
 kind: Job
@@ -85,11 +89,13 @@ spec:
             - |
               umask 077
               printf 'Authorization: Bearer %s\n' "$(cat /adapter/token)" > /scratch/headers
-              curl --fail --silent --show-error --connect-timeout 5 --max-time 20 \
-                --retry 3 --retry-all-errors --cacert /trust/ca.crt \
-                --header @/scratch/headers --header 'Content-Type: text/plain' \
-                --data-binary @/definition/participant-profile-review.yaml \
-                https://bragd-onboarding-heart.bragd-rtgs.svc:3000/api/v2/definitions
+              for definition in participant-profile-review participant-activation payment-verification; do
+                curl --fail --silent --show-error --connect-timeout 5 --max-time 20 \
+                  --retry 3 --retry-all-errors --cacert /trust/ca.crt \
+                  --header @/scratch/headers --header 'Content-Type: text/plain' \
+                  --data-binary "@/definition/$definition.yaml" \
+                  https://bragd-onboarding-heart.bragd-rtgs.svc:3000/api/v2/definitions
+              done
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true

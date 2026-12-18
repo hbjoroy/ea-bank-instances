@@ -1,0 +1,14 @@
+{
+  "namespace": "bragd-onboarding",
+  "name": "participant-activation",
+  "version": "1.0.0",
+  "runtime": "v2",
+  "description": "Continue an approved profile through key registration and authorization. Close only after the linked payment verification finishes.",
+  "nodes": {
+    "start": {"type":"start","next":"register-key"},
+    "register-key": {"type":"user-task","candidate_role":"applicant-representative","scope_metadata_key":"application_id","next":"authorize"},
+    "authorize": {"type":"user-task","candidate_role":"participant-manager","scope_metadata_key":"operator_scope_id","next":"await-verification"},
+    "await-verification": {"type":"user-task","candidate_role":"applicant-representative","scope_metadata_key":"application_id","next":"onboarded"},
+    "onboarded": {"type":"end"}
+  }
+}
