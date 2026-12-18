@@ -14,7 +14,7 @@ bragd-rtgs-chart:
     enabled: true
     image: "oci.bjoroy.me/fifth/fifth-instant:0.2.7-rc.e866b98@sha256:594996d27bd0217e6804924bb43e04b26204f98decced0c654a6c4212c13f36e"
   bragdApi:
-    imageTag: "0.8.0@sha256:e10c3ee761252b8c4020a841dfd0cb737ec05380ae169c9f865378d404ff8b08"
+    imageTag: "0.8.1@sha256:6b68dfbedca9fc92a9b9bf4d9bedbb4462ecd8e3d92d49cd09936a2c51abaee1"
   onboarding:
     managerOnboarding: true
     oidc:
