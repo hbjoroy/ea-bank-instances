@@ -1,0 +1,55 @@
+{{- $bank := index .Values "bjoroy-bank" }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-bank-day-recovery
+  annotations:
+    helm.sh/hook: pre-install,pre-upgrade
+    helm.sh/hook-weight: "-4"
+    helm.sh/hook-delete-policy: before-hook-creation
+data:
+  identity.sql: |
+{{ .Files.Get "migrations/recovery/identity.sql" | indent 4 }}
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ .Release.Name }}-bank-day-recovery
+  annotations:
+    helm.sh/hook: pre-install,pre-upgrade
+    helm.sh/hook-weight: "-3"
+    helm.sh/hook-delete-policy: before-hook-creation
+spec:
+  activeDeadlineSeconds: 120
+  backoffLimit: 1
+  template:
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      containers:
+        - name: provision
+          image: docker.io/library/postgres:17
+          env:
+            - name: PGHOST
+              value: {{ $bank.global.dbHost | quote }}
+            - name: PGUSER
+              value: minoa_bank
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Release.Name }}-db-credentials
+                  key: password
+            - name: RECOVERY_PASSWORD_HASH
+              valueFrom:
+                secretKeyRef:
+                  name: minoa-bank-day-recovery
+                  key: password-hash
+          command: ["psql", "-X", "-v", "ON_ERROR_STOP=1", "--single-transaction", "-d", "minoa_bank", "-f", "/recovery/identity.sql"]
+          volumeMounts:
+            - name: recovery
+              mountPath: /recovery
+              readOnly: true
+      volumes:
+        - name: recovery
+          configMap:
+            name: {{ .Release.Name }}-bank-day-recovery
