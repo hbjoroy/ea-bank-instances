@@ -54,11 +54,11 @@ bjoroy-bank:
 
   # ── Auth Service ───────────────────────────────────────────────
   authService:
-    imageTag: "1.4.24"
+    imageTag: "1.4.27@sha256:da3ca7235117d1655b380b4270746ca3d0f24d24ec0c8b06a53a46e32f4960b7"
 
   # ── SCA UI ─────────────────────────────────────────────────────
   scaUi:
-    imageTag: "1.4.24"
+    imageTag: "1.4.27@sha256:c9993d48e4284c9d0bdf66530867d2baf0423de9721c275f257cb4d318dfcf96"
 
   # ── Core API ──────────────────────────────────────────────────
   coreApi:
@@ -71,7 +71,7 @@ bjoroy-bank:
   # ── Channel Gateway ───────────────────────────────────────────
   channelGateway:
     scaBaseUrl: "https://minoa-bank.bjoroy.me"
-    imageTag: "1.4.26"
+    imageTag: "1.4.27@sha256:357636b8751a43a4736c0c69c813817ffc8a699f7feead7538a33ae6d46d87a7"
 
   # ── FIFTH scheme trust ────────────────────────────────────────
   # This bank is a FIFTH participant (participant id = paymentEngine.bankId):
