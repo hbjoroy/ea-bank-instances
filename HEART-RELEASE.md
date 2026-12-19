@@ -192,3 +192,27 @@ Only that final receipt releases dispatch. Recheck
 `/api/schedules/calendar-activation` for `opening_applied: true` and the reviewed
 `opening_sha256` after the second sync. Keep the reviewed revisions and opening
 receipts with the release evidence.
+
+
+## Minoa bank-day recovery
+
+The Minoa instance provisions the named `minoa-bank-day-recovery` service
+identity with the exclusive `bank-day-recovery/operator` permission. The
+instance hook verifies the bank instance ID and Europe/Oslo calendar and
+fails closed if the account or permission differs from this configuration.
+Provision the externally managed immutable Kubernetes secret
+`minoa-bank-day-recovery` in the bank namespace before syncing this chart.
+Its `password` key is used for Admin API login and the `password-hash` key
+contains its PostgreSQL-compatible bcrypt hash for the provisioning job.
+
+The service identity may read the schedule journal and request an audited
+successor for a failed dated attempt using
+`POST /schedules/{schedule_id}/runs/{failed_run_id}/retry`. Sign in via
+`POST /auth/login` and verify the account and exclusive permission with
+`GET /auth/me`. Use the authenticated session for every retry.
+Confirm the original bank date, Heart instance, terminal outcome, repaired
+source and dated dependencies before requesting recovery. A duplicate
+request for the same predecessor must return the same successor. After the
+request, verify the successor independently in Heart and verify the matching
+Treasury snapshots and clean Accounting reconciliation. Let the scheduler
+dispatch subsequent dates in order.
