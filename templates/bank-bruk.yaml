@@ -13,15 +13,16 @@ spec:
   resources:
     requests:
       storage: 1Gi
-{{- range $role := list "agent" "operator" }}
+{{- range $role := list "agent" "operator" "memory" }}
 {{- $daily := eq $role "agent" }}
+{{- $review := eq $role "memory" }}
 ---
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: {{ if $daily }}bank-bruk-simulator{{ else }}bank-bruk-mandates{{ end }}
+  name: {{ if $daily }}bank-bruk-simulator{{ else if $review }}bank-bruk-memory{{ else }}bank-bruk-mandates{{ end }}
 spec:
-  schedule: {{ if $daily }}{{ $s.schedule | quote }}{{ else }}"46 4 * * 2"{{ end }}
+  schedule: {{ if $daily }}{{ $s.schedule | quote }}{{ else if $review }}"2 5 * * 0"{{ else }}"4 4 * * 2"{{ end }}
   timeZone: Europe/Oslo
   suspend: {{ $s.suspend }}
   concurrencyPolicy: Forbid
@@ -56,22 +57,26 @@ spec:
               command: ["/bin/sh","-ec"]
               args:
                 - exec bank-bruk-simulator run /data/population.state "$(TZ=Europe/Oslo date +%F)"
+              {{- else if $review }}
+              args: ["reflect","/data/population.state"]
               {{- else }}
               args: ["maintain","/data/population.state"]
               {{- end }}
               env:
+                {{- if $review }}
+                - name: SANTORINI_API_KEY
+                  valueFrom:
+                    secretKeyRef: {name: bank-chat-vllm, key: api-key}
+                {{- else }}
                 - name: BANK_GATEWAY_URL
                   value: http://channel-gateway
-                {{- if $daily }}
-                - name: SANTORINI_URL
-                  value: {{ $s.santorini | quote }}
-                {{- end }}
                 - name: BANK_SIM_CLIENT_ID
                   valueFrom:
                     secretKeyRef: {name: bank-bruk-{{ $role }}, key: client_id}
                 - name: BANK_SIM_CLIENT_SECRET
                   valueFrom:
                     secretKeyRef: {name: bank-bruk-{{ $role }}, key: client_secret}
+                {{- end }}
               volumeMounts:
                 - {name: memory, mountPath: /data}
           volumes:
