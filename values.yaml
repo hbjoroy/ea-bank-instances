@@ -72,7 +72,7 @@ bjoroy-bank:
   channelGateway:
     scaSigningSecret: bank-sca-signing-v2
     scaBaseUrl: "https://isdalen.bjoroy.me"
-    imageTag: "1.4.28@sha256:9b77b84318057d13a9dc6a68b2458ce81485ebb6f25343f91a2703e96de03bde"
+    imageTag: "git-08458c1613044f78efbd5d732a603060ecaf1593@sha256:fdb91c7677a93b5591378a78fe4e14ff1abe69724de46f63b503d05b3b50c9d1"
 
   # ── FIFTH scheme trust ────────────────────────────────────────
   # This bank is a FIFTH participant (participant id = paymentEngine.bankId):
@@ -87,7 +87,7 @@ bjoroy-bank:
     bankId: "ISDA"
     bankSortCodes: "3288"
     nostroScheme: "bragd"
-    imageTag: "git-3525035bb421bdfc5ad836edde8ce8f4a01636a3@sha256:cbd34f0cab3d726b5a2a439b05295db275c4896c6a14bd2a64671cdb292bd77a"
+    imageTag: "git-2b5bd153c911cd38e000ce97f95dc24d94de51b6@sha256:c9791d4c4142493882fe4856c1e07b0b9da560b76c9d4eaa03ec27a7f6daf224"
 
   # ── RTP Service Provider ────────────────────────────────────
   rtpSpApi:
