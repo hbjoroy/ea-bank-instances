@@ -1,0 +1,81 @@
+{{- $b := index .Values "bjoroy-bank" }}
+{{- $s := .Values.bankBruk }}
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: bank-bruk-memory
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false
+    helm.sh/resource-policy: keep
+spec:
+  storageClassName: longhorn
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 1Gi
+{{- range $role := list "agent" "operator" }}
+{{- $daily := eq $role "agent" }}
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: {{ if $daily }}bank-bruk-simulator{{ else }}bank-bruk-mandates{{ end }}
+spec:
+  schedule: {{ if $daily }}{{ $s.schedule | quote }}{{ else }}"46 4 * * 2"{{ end }}
+  timeZone: Europe/Oslo
+  suspend: {{ $s.suspend }}
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 600
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      activeDeadlineSeconds: 420
+      template:
+        spec:
+          restartPolicy: Never
+          automountServiceAccountToken: false
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65532
+            runAsGroup: 65532
+            fsGroup: 65532
+            seccompProfile: {type: RuntimeDefault}
+          containers:
+            - name: simulator
+              image: "{{ $b.global.imageRegistry }}/bank-bruk-simulator:{{ $s.imageTag }}"
+              securityContext:
+                readOnlyRootFilesystem: true
+                allowPrivilegeEscalation: false
+                capabilities: {drop: ["ALL"]}
+              resources:
+                requests: {cpu: 10m, memory: 16Mi}
+                limits: {cpu: 250m, memory: 128Mi}
+              {{- if $daily }}
+              command: ["/bin/sh","-ec"]
+              args:
+                - exec bank-bruk-simulator run /data/population.state "$(TZ=Europe/Oslo date +%F)"
+              {{- else }}
+              args: ["maintain","/data/population.state"]
+              {{- end }}
+              env:
+                - name: BANK_GATEWAY_URL
+                  value: http://channel-gateway
+                {{- if $daily }}
+                - name: SANTORINI_URL
+                  value: {{ $s.santorini | quote }}
+                {{- end }}
+                - name: BANK_SIM_CLIENT_ID
+                  valueFrom:
+                    secretKeyRef: {name: bank-bruk-{{ $role }}, key: client_id}
+                - name: BANK_SIM_CLIENT_SECRET
+                  valueFrom:
+                    secretKeyRef: {name: bank-bruk-{{ $role }}, key: client_secret}
+              volumeMounts:
+                - {name: memory, mountPath: /data}
+          volumes:
+            - name: memory
+              persistentVolumeClaim:
+                claimName: bank-bruk-memory
+{{- end }}
