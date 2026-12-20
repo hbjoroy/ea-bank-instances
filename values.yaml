@@ -1,7 +1,20 @@
 # Minoa Bank — instance overrides
 # All other values inherit from the bjoroy-bank chart defaults
 
+simulation:
+  schedule: "13 0,3,6,8-18,21 * * *"
+  suspend: true  # Resume after both FIFTH sessions and settlement are verified.
+
+bankBruk:
+  suspend: true  # Resume after both FIFTH sessions and settlement are verified.
+  schedule: "17,47 * * * *"
+  imageTag: "git-dcda1429868494ed27287f68e7a4c68189813737@sha256:50cd6e4261bedba4bcf41434394353767654ebf1779395d7a196ee7be4cf91b2"
+
 bjoroy-bank:
+  agentSimulation:
+    enabled: true
+    masterUrl: "http://minoa-customer-master:8090"
+    product: "ba0d468b-0098-43c7-9cbd-80ec183e2028"
   global:
     instanceId: "minoa"
     domain: "bjoroy.me"
@@ -54,37 +67,39 @@ bjoroy-bank:
 
   # ── Auth Service ───────────────────────────────────────────────
   authService:
-    imageTag: "1.4.24"
+    imageTag: "1.4.28@sha256:ac1f1a51a4639c9310fc47ca5a835a30a96c45a5882b87899e50596a688748e6"
 
   # ── SCA UI ─────────────────────────────────────────────────────
   scaUi:
-    imageTag: "1.4.24"
+    imageTag: "1.4.30@sha256:0af4ae81bd368aec1741ec46f27d2174a67cea8048d18daf779c60004882ed7f"
 
   # ── Core API ──────────────────────────────────────────────────
   coreApi:
-    imageTag: "1.4.52@sha256:69c4385f9fe745091b2768e29cc33b96da5550478abba84e20eed0f91004d1a6"
+    imageTag: "git-94f373c5075aef3f6a8f03e2df4acfd5ef92442c@sha256:0de8a8ec196c62e275091de4df403a7f91b7e1c5ef9dfc50193d118b212f2559"
 
   # ── Admin API ────────────────────────────────────────────────
   adminApi:
-    imageTag: "1.4.52@sha256:f8c8f1188383b1fd4becded7223e87e947e920ea95a033ac19cbe505e625ffd9"
+    imageTag: "1.4.56@sha256:6d7726b6e25b72688a2452eeb859dcd1861e1ea595239d97c1845d8c59f0148e"
 
   # ── Channel Gateway ───────────────────────────────────────────
   channelGateway:
+    scaSigningSecret: bank-sca-signing-v2
     scaBaseUrl: "https://minoa-bank.bjoroy.me"
-    imageTag: "1.4.26"
+    imageTag: "git-9d53cde964e97040c6592df9c4253f37d4aae5ec@sha256:0e5105e283b10cd2fdc06509fcea93d20f1525214425b3589de3a6ecf41ab542"
 
   # ── FIFTH scheme trust ────────────────────────────────────────
   # This bank is a FIFTH participant (participant id = paymentEngine.bankId):
-  # Participant certificates authenticate the Heart worker and sign FIFTH payments.
+  # Participant certificates authenticate Heart workers and sign FIFTH payments.
   schemeTrust:
     enabled: true
 
   # ── Payment Engine (interbank) ────────────────────────────────
   paymentEngine:
+    scaVerifyKey: "f815697b9c89ffeebb6c543ac3c059a58c86d4de089a7459afa4355ee7973025"
     bankId: "MINO"
     bankSortCodes: "3188,3606,3607,3608,3609,3610"
     nostroScheme: "bragd"
-    imageTag: "1.4.53@sha256:e82ea3175241c57ed5b95e2fe6a75b164e64cac5f541a109ea040101c1882687"
+    imageTag: "git-7d3386fbc3d1554c7b39f285247b0997202a40fe@sha256:fe5877c9971003e07fd8d561ccdd845e0db0f21e400733e520e5c9df73ea7202"
 
   # Use the same signed FIFTH protocol over private WSS.
   fifthInstant:
@@ -116,12 +131,12 @@ bjoroy-bank:
 
   # ── Scheduler ────────────────────────────────────────────────
   scheduler:
-    imageTag: "1.4.46@sha256:e6014d447c828dc03144d3e959c50bc8e03c47052cc13faae20b1cda24046469"
+    imageTag: "1.4.56@sha256:e7de834d8ed8016b0350291f4f918ce9210f3e98320bcdb11ca6dfee9e2302c1"
 
   # ── Accounting (subchart) ─────────────────────────────────────
   accounting:
     accountingApi:
-      imageTag: "git-04e9bfbfc75bdba2908c62cb598a1bcf2cc3a8d8@sha256:2f7c38cfc33b431d3720b21fdf27d2d312082688c859b38d603baf1b43e15d99"
+      imageTag: "0.1.13@sha256:dac630b5cf34d290451e0c9647153076b4bda58389571e43bd9b45f60ad61ebf"
       bankTimezone: "Europe/Oslo"
       requireDepositOpening: true
 
@@ -138,7 +153,7 @@ bjoroy-bank:
 
   treasury:
     treasuryApi:
-      imageTag: "git-b797f3b60821714eaa024b7260d5803fc12df3d8@sha256:16fea17ba99a71ea701cd85b43da1f3cf859e59356eee59294e3418e4e13c328"
+      imageTag: "0.1.7@sha256:9da7ca2539a91a213d0531c9944c121b6a6b0d74da8d891b8fe3813733e05044"
 
   adminUi:
     adminUi:
