@@ -5,7 +5,17 @@ simulation:
   schedule: "7 0,3,6,8-18,21 * * *"
   suspend: false
 
+bankBruk:
+  suspend: true
+  schedule: "22,52 * * * *"
+  santorini: "http://192.168.68.179:11434"
+  imageTag: "git-4f4f35dc7f8fcb011cd843667588b3028bf95e06@sha256:73f3db43b733649fdadf228b8075b822cd445c16c871b4c9efcd581592917e01"
+
 bjoroy-bank:
+  agentSimulation:
+    enabled: true
+    masterUrl: "http://isdalen-customer-master:8090"
+    product: "6fc29041-80c6-4e2a-9e61-eee3d395bf0f"
   global:
     instanceId: "isdalen"
     domain: "bjoroy.me"
@@ -66,7 +76,7 @@ bjoroy-bank:
 
   # ── Core API ──────────────────────────────────────────────────
   coreApi:
-    imageTag: "1.4.52@sha256:69c4385f9fe745091b2768e29cc33b96da5550478abba84e20eed0f91004d1a6"
+    imageTag: "git-eb5b081c037545ec42e02e6d8250338e5158ff69@sha256:35d210c6278ba3a2cbf6cb5f094737718202f57777b60138265cae1da5bf38c3"
 
   # ── Admin API ────────────────────────────────────────────────
   adminApi:
@@ -76,7 +86,7 @@ bjoroy-bank:
   channelGateway:
     scaSigningSecret: bank-sca-signing-v2
     scaBaseUrl: "https://isdalen.bjoroy.me"
-    imageTag: "git-444a1c49d8665b2f38abcae5735bafc4cd9740de@sha256:67a066d309c5408f65c8447cc1ff8092099da4764b4f8b9208d211b77266647d"
+    imageTag: "git-94ce9fa9be30c152d0fa04e39554524ac60ee223@sha256:55a7d0181000a4af4b43079aaac986818e21d2a5a5a45111562f3815a6faf53c"
 
   # ── FIFTH scheme trust ────────────────────────────────────────
   # This bank is a FIFTH participant (participant id = paymentEngine.bankId):
@@ -91,7 +101,7 @@ bjoroy-bank:
     bankId: "ISDA"
     bankSortCodes: "3288"
     nostroScheme: "bragd"
-    imageTag: "git-47212005164852a7f86939840d426d0313302c65@sha256:57ddd28f2367ec2618f84670b41ff14b64add1792830ac9cd12b0e572c19ee65"
+    imageTag: "git-f2e790b3678ca472fecfe12dd6f321e2dc6eb9c0@sha256:44b0a7f311ec6b6a79dbf695409c1cc76864fa181e699e1d04fb5542884786af"
 
   # ── RTP Service Provider ────────────────────────────────────
   rtpSpApi:
