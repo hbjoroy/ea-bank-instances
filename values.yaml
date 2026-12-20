@@ -8,7 +8,7 @@ simulation:
 bankBruk:
   suspend: true  # Resume after both FIFTH sessions and settlement are verified.
   schedule: "17,47 * * * *"
-  imageTag: "git-dcda1429868494ed27287f68e7a4c68189813737@sha256:50cd6e4261bedba4bcf41434394353767654ebf1779395d7a196ee7be4cf91b2"
+  imageTag: "git-80decdfd792f730c4a61f89714821f22d91122ca@sha256:70c0f8612a5a9b5392e1f8fbb6ec6e580c3266f6b9e5c0635ed5a2582c3e28a9"
 
 bjoroy-bank:
   agentSimulation:
@@ -99,7 +99,7 @@ bjoroy-bank:
     bankId: "MINO"
     bankSortCodes: "3188,3606,3607,3608,3609,3610"
     nostroScheme: "bragd"
-    imageTag: "git-7d3386fbc3d1554c7b39f285247b0997202a40fe@sha256:fe5877c9971003e07fd8d561ccdd845e0db0f21e400733e520e5c9df73ea7202"
+    imageTag: "git-d86a0be78556152c366090487e70368d7a6715f1@sha256:8e64f2d3981c28613897a04e2037f635ead3622b0eff00d30d0d457d50f75ff5"
 
   # Use the same signed FIFTH protocol over private WSS.
   fifthInstant:
