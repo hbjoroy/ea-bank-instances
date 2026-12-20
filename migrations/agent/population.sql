@@ -14,3 +14,8 @@ INSERT INTO core.agent_population(bank,instance,opening_minor,entity_type,displa
 ('MINO','3b8dd60f-ac8a-49e2-b995-03ffe963a9e0',156420,'person','Siv Testminoa'),
 ('MINO','3876e604-c5b7-469c-b61d-3d402385b0ad',4100000,'company','Sim Minoa Reise AS')
 ON CONFLICT (bank,instance) DO NOTHING;
+INSERT INTO core.agent_partners(bank,instance,purpose,remote_bank,remote_instance,iban,payee) VALUES
+('MINO','62ff6cff-f6ba-4365-97b3-a335209c86d4','food','ISDA','d1e62030-7132-45f5-9042-afb380cd16ce','NO0932881100133','Sim Isdalen Nærbutikk AS'),
+('MINO','d0b73e7d-5e7d-4e94-9069-439f748b4329','transport','ISDA','a14a8da1-5d37-4f41-a9a9-a2a2214de7b7','NO3432881100168','Sim Isdalen Bybuss AS'),
+('MINO','9b12786b-adc6-46ca-94c5-d5b555a2b481','workshop','ISDA','dbc23da6-9a12-4a74-a721-698389c80f56','NO8732881100184','Sim Isdalen Bilverkstad AS')
+ON CONFLICT(bank,instance) DO NOTHING;

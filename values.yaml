@@ -9,7 +9,7 @@ bankBruk:
   suspend: true
   schedule: "17,47 * * * *"
   santorini: "http://192.168.68.179:11434"
-  imageTag: "git-4f4f35dc7f8fcb011cd843667588b3028bf95e06@sha256:73f3db43b733649fdadf228b8075b822cd445c16c871b4c9efcd581592917e01"
+  imageTag: "git-3fee6770fbf5c530f7dcbe355ba5bb86126405c9@sha256:ddd92ad623c6416ddb28c7f698dc74bc2c0d11314f1a2b000230e1e1719e47fd"
 
 bjoroy-bank:
   agentSimulation:
@@ -76,7 +76,7 @@ bjoroy-bank:
 
   # ── Core API ──────────────────────────────────────────────────
   coreApi:
-    imageTag: "git-0b8ea47a8ecddf5dd75d756d17fbdfac1046c4ee@sha256:498d5d09a37f8c202fddcf5904a8e98ee69ad2aff54a254d1ac9d3aac6612aa5"
+    imageTag: "git-94f373c5075aef3f6a8f03e2df4acfd5ef92442c@sha256:0de8a8ec196c62e275091de4df403a7f91b7e1c5ef9dfc50193d118b212f2559"
 
   # ── Admin API ────────────────────────────────────────────────
   adminApi:
@@ -86,7 +86,7 @@ bjoroy-bank:
   channelGateway:
     scaSigningSecret: bank-sca-signing-v2
     scaBaseUrl: "https://minoa-bank.bjoroy.me"
-    imageTag: "git-94ce9fa9be30c152d0fa04e39554524ac60ee223@sha256:55a7d0181000a4af4b43079aaac986818e21d2a5a5a45111562f3815a6faf53c"
+    imageTag: "git-9d53cde964e97040c6592df9c4253f37d4aae5ec@sha256:0e5105e283b10cd2fdc06509fcea93d20f1525214425b3589de3a6ecf41ab542"
 
   # ── FIFTH scheme trust ────────────────────────────────────────
   # This bank is a FIFTH participant (participant id = paymentEngine.bankId):
@@ -101,7 +101,7 @@ bjoroy-bank:
     bankId: "MINO"
     bankSortCodes: "3188,3606,3607,3608,3609,3610"
     nostroScheme: "bragd"
-    imageTag: "git-f2e790b3678ca472fecfe12dd6f321e2dc6eb9c0@sha256:44b0a7f311ec6b6a79dbf695409c1cc76864fa181e699e1d04fb5542884786af"
+    imageTag: "git-3fa5b52e854b9acea2ed8fa164f93e5dcfd98e95@sha256:8da6e4166886b340f1d23ad7a9189910bf6f8baf2c545ae1aab171560768149c"
 
   # ── RTP Service Provider ────────────────────────────────────
   rtpSpApi:
