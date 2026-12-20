@@ -100,7 +100,7 @@ bjoroy-bank:
     bankId: "MINO"
     bankSortCodes: "3188,3606,3607,3608,3609,3610"
     nostroScheme: "bragd"
-    imageTag: "git-3fa5b52e854b9acea2ed8fa164f93e5dcfd98e95@sha256:8da6e4166886b340f1d23ad7a9189910bf6f8baf2c545ae1aab171560768149c"
+    imageTag: "git-d4efa31331dc21a37815eba1978a8eeaf97f0044@sha256:1e78c8f71320df044cc00659f97a07cb476279b3231a58e951078ffb02b30daf"
 
   # ── RTP Service Provider ────────────────────────────────────
   rtpSpApi:
