@@ -8,7 +8,7 @@ simulation:
 bankBruk:
   suspend: false
   schedule: "17,47 * * * *"
-  imageTag: "git-849f5da0a750dba21d516fc5f8d79ddb5c34ccf4@sha256:48bb53642e4a0e542be78414aef41d092f7ac42f517d29c7a4f73299c8d7d5cb"
+  imageTag: "git-dcda1429868494ed27287f68e7a4c68189813737@sha256:50cd6e4261bedba4bcf41434394353767654ebf1779395d7a196ee7be4cf91b2"
 
 bjoroy-bank:
   agentSimulation:
