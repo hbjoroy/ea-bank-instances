@@ -15,8 +15,8 @@ data:
   {{ $ns }}: {{ $id | quote }}
   {{- end }}
 ---
-# A Certificate issued by the scheme root must be the participant CA of a
-# registered namespace, carrying exactly that participant's identity.
+# The gateway is infrastructure. Its single DNS-only TLS leaf is separate
+# from the participant CA registry. Never give the gateway a participant ID.
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
@@ -37,20 +37,48 @@ spec:
       expression: >-
         has(object.spec.issuerRef) && object.spec.issuerRef.name == '{{ .Values.issuerName }}' &&
         has(object.spec.issuerRef.kind) && object.spec.issuerRef.kind == 'ClusterIssuer'
+  variables:
+    - name: gateway
+      expression: "request.namespace == 'fifth-network'"
   validations:
-    - expression: "has(params.data) && request.namespace in params.data"
-      messageExpression: "'namespace ' + request.namespace + ' is not a registered FIFTH participant'"
-    - expression: "has(object.spec.isCA) && object.spec.isCA"
-      message: "the scheme root only signs participant CAs (isCA: true)"
     - expression: >-
-        has(params.data) && request.namespace in params.data &&
-        has(object.spec.uris) &&
-        object.spec.uris == ['spiffe://{{ .Values.trustDomain }}/participant/' + params.data[request.namespace]]
+        !variables.gateway || (
+          object.metadata.name == 'fifth-instant-gateway-internal-tls' &&
+          object.spec.secretName == 'fifth-instant-gateway-internal-tls' &&
+          object.spec.issuerRef.group == 'cert-manager.io' &&
+          (!has(object.spec.isCA) || !object.spec.isCA) &&
+          has(object.spec.dnsNames) &&
+          object.spec.dnsNames == ['fifth-instant-gateway.fifth-network.svc.cluster.local'] &&
+          !has(object.spec.uris) && !has(object.spec.ipAddresses) &&
+          !has(object.spec.emailAddresses) && !has(object.spec.otherNames) &&
+          !has(object.spec.commonName) && !has(object.spec.subject) &&
+          !has(object.spec.literalSubject) && !has(object.spec.nameConstraints) &&
+          has(object.spec.usages) &&
+          object.spec.usages == ['digital signature', 'server auth'] &&
+          has(object.spec.duration) && duration(object.spec.duration) == duration('2160h') &&
+          has(object.spec.renewBefore) && duration(object.spec.renewBefore) == duration('720h') &&
+          has(object.spec.privateKey) &&
+          object.spec.privateKey.algorithm == 'ECDSA' && object.spec.privateKey.size == 256 &&
+          object.spec.privateKey.encoding == 'PKCS8' && object.spec.privateKey.rotationPolicy == 'Always'
+        )
+      message: "fifth-network may request only the dedicated internal FIFTH gateway TLS server certificate"
+    - expression: "variables.gateway || (has(params.data) && request.namespace in params.data)"
+      messageExpression: "'namespace ' + request.namespace + ' is not a registered FIFTH participant'"
+    - expression: "variables.gateway || (has(object.spec.isCA) && object.spec.isCA)"
+      message: "registered participants may request only their participant CA (isCA: true)"
+    - expression: >-
+        variables.gateway || (
+          has(params.data) && request.namespace in params.data &&
+          has(object.spec.uris) &&
+          object.spec.uris == ['spiffe://{{ .Values.trustDomain }}/participant/' + params.data[request.namespace]]
+        )
       messageExpression: >-
         'a participant CA in ' + request.namespace + ' must carry exactly the URI spiffe://{{ .Values.trustDomain }}/participant/' +
         (has(params.data) && request.namespace in params.data ? params.data[request.namespace] : '<unregistered>')
     - expression: >-
-        !has(object.spec.dnsNames) && !has(object.spec.ipAddresses) && !has(object.spec.emailAddresses)
+        variables.gateway || (
+          !has(object.spec.dnsNames) && !has(object.spec.ipAddresses) && !has(object.spec.emailAddresses)
+        )
       message: "a participant CA carries no DNS names, IP addresses or e-mail addresses"
 ---
 apiVersion: admissionregistration.k8s.io/v1
