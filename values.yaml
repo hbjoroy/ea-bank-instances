@@ -6,10 +6,9 @@ simulation:
   suspend: false
 
 bankBruk:
-  suspend: true
+  suspend: false
   schedule: "17,47 * * * *"
-  santorini: "http://192.168.68.179:11434"
-  imageTag: "git-3fee6770fbf5c530f7dcbe355ba5bb86126405c9@sha256:ddd92ad623c6416ddb28c7f698dc74bc2c0d11314f1a2b000230e1e1719e47fd"
+  imageTag: "git-849f5da0a750dba21d516fc5f8d79ddb5c34ccf4@sha256:48bb53642e4a0e542be78414aef41d092f7ac42f517d29c7a4f73299c8d7d5cb"
 
 bjoroy-bank:
   agentSimulation:
