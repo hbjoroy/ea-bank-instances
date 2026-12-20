@@ -54,11 +54,11 @@ bjoroy-bank:
 
   # ── Auth Service ───────────────────────────────────────────────
   authService:
-    imageTag: "1.4.27@sha256:da3ca7235117d1655b380b4270746ca3d0f24d24ec0c8b06a53a46e32f4960b7"
+    imageTag: "1.4.28@sha256:ac1f1a51a4639c9310fc47ca5a835a30a96c45a5882b87899e50596a688748e6"
 
   # ── SCA UI ─────────────────────────────────────────────────────
   scaUi:
-    imageTag: "1.4.27@sha256:c9993d48e4284c9d0bdf66530867d2baf0423de9721c275f257cb4d318dfcf96"
+    imageTag: "1.4.28@sha256:87747893860b7f394085b5fa94304ccfc2e32976ce381763bd8b6079b2d63179"
 
   # ── Core API ──────────────────────────────────────────────────
   coreApi:
@@ -70,8 +70,9 @@ bjoroy-bank:
 
   # ── Channel Gateway ───────────────────────────────────────────
   channelGateway:
+    scaSigningSecret: bank-sca-signing-v2
     scaBaseUrl: "https://minoa-bank.bjoroy.me"
-    imageTag: "1.4.27@sha256:357636b8751a43a4736c0c69c813817ffc8a699f7feead7538a33ae6d46d87a7"
+    imageTag: "1.4.28@sha256:9b77b84318057d13a9dc6a68b2458ce81485ebb6f25343f91a2703e96de03bde"
 
   # ── FIFTH scheme trust ────────────────────────────────────────
   # This bank is a FIFTH participant (participant id = paymentEngine.bankId):
@@ -81,11 +82,12 @@ bjoroy-bank:
 
   # ── Payment Engine (interbank) ────────────────────────────────
   paymentEngine:
+    scaVerifyKey: "f815697b9c89ffeebb6c543ac3c059a58c86d4de089a7459afa4355ee7973025"
     centralBankUrl: "https://bragd-rtgs-bragd-api.bragd-rtgs.svc.cluster.local:8443"
     bankId: "MINO"
     bankSortCodes: "3188,3606,3607,3608,3609,3610"
     nostroScheme: "bragd"
-    imageTag: "1.4.52@sha256:a6e5192b79be789062c909da84d1fc7da0e86a0f61f2e95a5072574ed82c0dd5"
+    imageTag: "git-3525035bb421bdfc5ad836edde8ce8f4a01636a3@sha256:cbd34f0cab3d726b5a2a439b05295db275c4896c6a14bd2a64671cdb292bd77a"
 
   # ── RTP Service Provider ────────────────────────────────────
   rtpSpApi:
