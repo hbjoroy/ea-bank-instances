@@ -1,7 +1,20 @@
 # Isdalen Bank — instance overrides
 # All other values inherit from the bjoroy-bank chart defaults
 
+simulation:
+  schedule: "7 0,3,6,8-18,21 * * *"
+  suspend: true  # Resume after both FIFTH sessions and settlement are verified.
+
+bankBruk:
+  suspend: true  # Resume after both FIFTH sessions and settlement are verified.
+  schedule: "22,52 * * * *"
+  imageTag: "git-dcda1429868494ed27287f68e7a4c68189813737@sha256:50cd6e4261bedba4bcf41434394353767654ebf1779395d7a196ee7be4cf91b2"
+
 bjoroy-bank:
+  agentSimulation:
+    enabled: true
+    masterUrl: "http://isdalen-customer-master:8090"
+    product: "6fc29041-80c6-4e2a-9e61-eee3d395bf0f"
   global:
     instanceId: "isdalen"
     domain: "bjoroy.me"
@@ -54,15 +67,15 @@ bjoroy-bank:
 
   # ── Auth Service ───────────────────────────────────────────────
   authService:
-    imageTag: "1.4.24"
+    imageTag: "1.4.28@sha256:ac1f1a51a4639c9310fc47ca5a835a30a96c45a5882b87899e50596a688748e6"
 
   # ── SCA UI ─────────────────────────────────────────────────────
   scaUi:
-    imageTag: "1.4.24"
+    imageTag: "1.4.30@sha256:0af4ae81bd368aec1741ec46f27d2174a67cea8048d18daf779c60004882ed7f"
 
   # ── Core API ──────────────────────────────────────────────────
   coreApi:
-    imageTag: "1.4.52@sha256:69c4385f9fe745091b2768e29cc33b96da5550478abba84e20eed0f91004d1a6"
+    imageTag: "git-3acaa5b503b041c268115ed16441846f264fcd25@sha256:d6542f88b98b2f415cefad7f238f920a1c6cff9992f0b091ecd9848f6fda6870"
 
   # ── Admin API ────────────────────────────────────────────────
   adminApi:
@@ -70,21 +83,23 @@ bjoroy-bank:
 
   # ── Channel Gateway ───────────────────────────────────────────
   channelGateway:
+    scaSigningSecret: bank-sca-signing-v2
     scaBaseUrl: "https://isdalen.bjoroy.me"
-    imageTag: "1.4.26"
+    imageTag: "git-9d53cde964e97040c6592df9c4253f37d4aae5ec@sha256:0e5105e283b10cd2fdc06509fcea93d20f1525214425b3589de3a6ecf41ab542"
 
   # ── FIFTH scheme trust ────────────────────────────────────────
   # This bank is a FIFTH participant (participant id = paymentEngine.bankId):
-  # Participant certificates authenticate the Heart worker and sign FIFTH payments.
+  # Participant certificates authenticate Heart workers and sign FIFTH payments.
   schemeTrust:
     enabled: true
 
   # ── Payment Engine (interbank) ────────────────────────────────
   paymentEngine:
+    scaVerifyKey: "1429c232d2016b9bf5dc17d313b5b1d8d75faad90388da231b127aba912cb34b"
     bankId: "ISDA"
     bankSortCodes: "3288"
     nostroScheme: "bragd"
-    imageTag: "1.4.53@sha256:e82ea3175241c57ed5b95e2fe6a75b164e64cac5f541a109ea040101c1882687"
+    imageTag: "git-7d3386fbc3d1554c7b39f285247b0997202a40fe@sha256:fe5877c9971003e07fd8d561ccdd845e0db0f21e400733e520e5c9df73ea7202"
 
   # Use the same signed FIFTH protocol over private WSS.
   fifthInstant:
