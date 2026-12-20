@@ -1,6 +1,6 @@
 dependencies:
 - name: bjoroy-bank
   repository: oci://oci.bjoroy.me/bank
-  version: 0.13.6-sca.2
-digest: sha256:40f36300d77407f5116ad55fa1c9df5c071b12b8b2424dbbb7e4979b8e75d3d3
-generated: "2026-12-20T07:17:46.244357Z"
+  version: 0.13.6-sca.2-sim.1
+digest: sha256:43f1712d8bd76a7b3d7a022713092c27ab9ed38197e9b460b8571b6a73b6bd1c
+generated: "2026-12-20T12:48:12.736847Z"
