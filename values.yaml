@@ -66,11 +66,11 @@ bjoroy-bank:
 
   # ── Core API ──────────────────────────────────────────────────
   coreApi:
-    imageTag: "git-e06d6142b033037b4a2685dda3b2c579e8bfc442@sha256:e03b386eba64e24689a6ff33f6f00478195f99e3e0b63e40195a2f8bcbd1262a"
+    imageTag: "1.4.56@sha256:723a6057cea39a82241c660d21f52be14e3b7eb44a71cee575818a9f7db5a761"
 
   # ── Admin API ────────────────────────────────────────────────
   adminApi:
-    imageTag: "git-e06d6142b033037b4a2685dda3b2c579e8bfc442@sha256:1620ba5d38e86f7bcf15fec96ae5d1be056959a7cb70b92e6c828fdec1d866b2"
+    imageTag: "1.4.56@sha256:6d7726b6e25b72688a2452eeb859dcd1861e1ea595239d97c1845d8c59f0148e"
 
   # ── Channel Gateway ───────────────────────────────────────────
   channelGateway:
@@ -115,12 +115,12 @@ bjoroy-bank:
 
   # ── Scheduler ────────────────────────────────────────────────
   scheduler:
-    imageTag: "git-e06d6142b033037b4a2685dda3b2c579e8bfc442@sha256:db2e9f7cc2f78093bc3a94e7e44e714db01633ecdc8f9ef73a05669e4236513a"
+    imageTag: "1.4.56@sha256:e7de834d8ed8016b0350291f4f918ce9210f3e98320bcdb11ca6dfee9e2302c1"
 
   # ── Accounting (subchart) ─────────────────────────────────────
   accounting:
     accountingApi:
-      imageTag: "git-04e9bfbfc75bdba2908c62cb598a1bcf2cc3a8d8@sha256:2f7c38cfc33b431d3720b21fdf27d2d312082688c859b38d603baf1b43e15d99"
+      imageTag: "0.1.13@sha256:dac630b5cf34d290451e0c9647153076b4bda58389571e43bd9b45f60ad61ebf"
       bankTimezone: "Europe/Oslo"
       requireDepositOpening: true
 
@@ -137,7 +137,7 @@ bjoroy-bank:
 
   treasury:
     treasuryApi:
-      imageTag: "git-b797f3b60821714eaa024b7260d5803fc12df3d8@sha256:16fea17ba99a71ea701cd85b43da1f3cf859e59356eee59294e3418e4e13c328"
+      imageTag: "0.1.7@sha256:9da7ca2539a91a213d0531c9944c121b6a6b0d74da8d891b8fe3813733e05044"
 
   adminUi:
     adminUi:
