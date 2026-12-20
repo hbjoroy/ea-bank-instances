@@ -6,7 +6,7 @@ a deployable bank instance, managed by ArgoCD.
 ## Architecture
 
 ```
-main branch           — shared config, ArgoCD ApplicationSet, templates
+master branch         — shared config, ArgoCD ApplicationSet, templates
 ├── argocd/           — ApplicationSet + Project manifests
 └── templates/        — starter Chart.yaml + values for new instances
 
@@ -66,3 +66,7 @@ kubectl apply -f argocd/applicationset.yaml
 | [ea-bank-core](https://github.com/hbjoroy/bank-core) | Core banking platform (images + bjoroy-bank chart) |
 | [ea-bragd-rtgs](https://github.com/hbjoroy/ea-bragd-rtgs) | Bragd Central Bank (RTGS/INST clearing) |
 | [ea-bank-docs](https://github.com/hbjoroy/bank-docs) | Documentation (Hugo site) |
+
+## Syntetisk bankbruk
+
+[Felles mal for BRG, BICS og INST](templates/bank-bruk/README.md) inneheld jobbane og migreringane for Minoa og Isdalen. Kundelister, rutingtabellar og aktive tidsplanar ligg i kvar si bankgrein.
