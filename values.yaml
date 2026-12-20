@@ -1,6 +1,10 @@
 # Isdalen Bank — instance overrides
 # All other values inherit from the bjoroy-bank chart defaults
 
+simulation:
+  schedule: "7 0,3,6,8-18,21 * * *"
+  suspend: false
+
 bjoroy-bank:
   global:
     instanceId: "isdalen"
@@ -72,7 +76,7 @@ bjoroy-bank:
   channelGateway:
     scaSigningSecret: bank-sca-signing-v2
     scaBaseUrl: "https://isdalen.bjoroy.me"
-    imageTag: "git-08458c1613044f78efbd5d732a603060ecaf1593@sha256:fdb91c7677a93b5591378a78fe4e14ff1abe69724de46f63b503d05b3b50c9d1"
+    imageTag: "git-444a1c49d8665b2f38abcae5735bafc4cd9740de@sha256:67a066d309c5408f65c8447cc1ff8092099da4764b4f8b9208d211b77266647d"
 
   # ── FIFTH scheme trust ────────────────────────────────────────
   # This bank is a FIFTH participant (participant id = paymentEngine.bankId):
@@ -87,7 +91,7 @@ bjoroy-bank:
     bankId: "ISDA"
     bankSortCodes: "3288"
     nostroScheme: "bragd"
-    imageTag: "git-2b5bd153c911cd38e000ce97f95dc24d94de51b6@sha256:c9791d4c4142493882fe4856c1e07b0b9da560b76c9d4eaa03ec27a7f6daf224"
+    imageTag: "git-47212005164852a7f86939840d426d0313302c65@sha256:57ddd28f2367ec2618f84670b41ff14b64add1792830ac9cd12b0e572c19ee65"
 
   # ── RTP Service Provider ────────────────────────────────────
   rtpSpApi:
