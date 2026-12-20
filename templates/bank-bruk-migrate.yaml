@@ -1,0 +1,49 @@
+{{- $b := index .Values "bjoroy-bank" }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: bank-bruk-migrations
+  annotations:
+    helm.sh/hook: pre-install,pre-upgrade
+    helm.sh/hook-weight: "-2"
+    helm.sh/hook-delete-policy: before-hook-creation
+data:
+{{ (.Files.Glob "migrations/agent/*.sql").AsConfig | indent 2 }}
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: bank-bruk-migrate
+  annotations:
+    helm.sh/hook: pre-install,pre-upgrade
+    helm.sh/hook-weight: "-1"
+    helm.sh/hook-delete-policy: before-hook-creation
+spec:
+  activeDeadlineSeconds: 150
+  backoffLimit: 2
+  template:
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      containers:
+        - name: migrate
+          image: docker.io/library/postgres:17
+          env:
+            - name: PGHOST
+              value: {{ $b.global.dbHost | quote }}
+            - name: PGUSER
+              value: {{ $b.global.instanceId }}_bank
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef: {name: "{{ .Release.Name }}-db-credentials", key: password}
+            - name: PGOPTIONS
+              value: "-c lock_timeout=5s"
+          command: ["/bin/sh","-ec"]
+          args:
+            - exec psql -X -v ON_ERROR_STOP=1 --single-transaction -d "$PGUSER" -f /migrations/agent-v1.sql -f /migrations/population.sql
+          volumeMounts:
+            - {name: migrations, mountPath: /migrations, readOnly: true}
+      volumes:
+        - name: migrations
+          configMap:
+            name: bank-bruk-migrations
