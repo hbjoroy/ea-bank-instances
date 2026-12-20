@@ -3,10 +3,10 @@
 
 simulation:
   schedule: "7 0,3,6,8-18,21 * * *"
-  suspend: true  # Resume after both FIFTH sessions and settlement are verified.
+  suspend: false
 
 bankBruk:
-  suspend: true  # Resume after both FIFTH sessions and settlement are verified.
+  suspend: false
   schedule: "22,52 * * * *"
   imageTag: "git-80decdfd792f730c4a61f89714821f22d91122ca@sha256:70c0f8612a5a9b5392e1f8fbb6ec6e580c3266f6b9e5c0635ed5a2582c3e28a9"
 
