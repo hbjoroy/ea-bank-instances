@@ -3,10 +3,10 @@
 
 simulation:
   schedule: "13 0,3,6,8-18,21 * * *"
-  suspend: false
+  suspend: true  # Resume after both FIFTH sessions and settlement are verified.
 
 bankBruk:
-  suspend: false
+  suspend: true  # Resume after both FIFTH sessions and settlement are verified.
   schedule: "17,47 * * * *"
   imageTag: "git-80decdfd792f730c4a61f89714821f22d91122ca@sha256:70c0f8612a5a9b5392e1f8fbb6ec6e580c3266f6b9e5c0635ed5a2582c3e28a9"
 
@@ -89,18 +89,25 @@ bjoroy-bank:
 
   # ── FIFTH scheme trust ────────────────────────────────────────
   # This bank is a FIFTH participant (participant id = paymentEngine.bankId):
-  # mTLS with Bragd on 8443, booking only on signed settlement outcomes.
+  # Participant certificates authenticate Heart workers and sign FIFTH payments.
   schemeTrust:
     enabled: true
 
   # ── Payment Engine (interbank) ────────────────────────────────
   paymentEngine:
     scaVerifyKey: "f815697b9c89ffeebb6c543ac3c059a58c86d4de089a7459afa4355ee7973025"
-    centralBankUrl: "https://bragd-rtgs-bragd-api.bragd-rtgs.svc.cluster.local:8443"
     bankId: "MINO"
     bankSortCodes: "3188,3606,3607,3608,3609,3610"
     nostroScheme: "bragd"
-    imageTag: "git-50f6aca4f27a721740bd88082ca382f27428659a@sha256:50397dcbe204c3575069035c152f2f1c4084659149a4cc0d87107d0cc18fbf05"
+    imageTag: "git-d86a0be78556152c366090487e70368d7a6715f1@sha256:8e64f2d3981c28613897a04e2037f635ead3622b0eff00d30d0d457d50f75ff5"
+
+  # Use the same signed FIFTH protocol over private WSS.
+  fifthInstant:
+    enabled: true
+    environment: prod
+    image: "oci.bjoroy.me/fifth/fifth-instant:0.2.7-rc.e866b98@sha256:594996d27bd0217e6804924bb43e04b26204f98decced0c654a6c4212c13f36e"
+    url: "wss://fifth-instant-gateway.fifth-network.svc.cluster.local:8443/v1/connect"
+    membersUrl: "http://bragd-rtgs-bragd-api.bragd-rtgs.svc.cluster.local:8095/api/v1/fifth/directory"
 
   # ── RTP Service Provider ────────────────────────────────────
   rtpSpApi:
