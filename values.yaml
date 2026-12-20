@@ -8,7 +8,7 @@ simulation:
 bankBruk:
   suspend: false
   schedule: "17,47 * * * *"
-  imageTag: "git-dcda1429868494ed27287f68e7a4c68189813737@sha256:50cd6e4261bedba4bcf41434394353767654ebf1779395d7a196ee7be4cf91b2"
+  imageTag: "git-80decdfd792f730c4a61f89714821f22d91122ca@sha256:70c0f8612a5a9b5392e1f8fbb6ec6e580c3266f6b9e5c0635ed5a2582c3e28a9"
 
 bjoroy-bank:
   agentSimulation:
@@ -100,7 +100,7 @@ bjoroy-bank:
     bankId: "MINO"
     bankSortCodes: "3188,3606,3607,3608,3609,3610"
     nostroScheme: "bragd"
-    imageTag: "git-d4efa31331dc21a37815eba1978a8eeaf97f0044@sha256:1e78c8f71320df044cc00659f97a07cb476279b3231a58e951078ffb02b30daf"
+    imageTag: "git-50f6aca4f27a721740bd88082ca382f27428659a@sha256:50397dcbe204c3575069035c152f2f1c4084659149a4cc0d87107d0cc18fbf05"
 
   # ── RTP Service Provider ────────────────────────────────────
   rtpSpApi:

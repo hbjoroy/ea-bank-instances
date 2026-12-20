@@ -18,3 +18,20 @@ GRANT UPDATE (agent_payment_id,agent_bics_purpose,description) ON core.transacti
 -- PostgreSQL requires lock permissions for the receiver's identity resolution.
 GRANT UPDATE (id) ON core.arrangements,core.ledger_accounts TO bics_mino;
 GRANT MAINTAIN ON core.account_identifiers TO bics_mino;
+-- Read-only access for the certified deposit opening guard on journal inserts.
+GRANT SELECT ON core.deposit_openings TO bics_mino;
+GRANT SELECT (transaction_id) ON core.deposit_opening_transactions TO bics_mino;
+-- The bank's existing interest and account-closing guards run with the caller's rights.
+GRANT SELECT ON core.savings_interest_closures,core.savings_interest_enrolments,
+    core.interest_arrangement_versions,core.interest_definition_versions,
+    core.savings_interest_days,core.savings_settlement_counterparties TO bics_mino;
+-- The bank's current/savings classifier annotates its new legs.
+GRANT UPDATE (savings_movement_role) ON core.postings TO bics_mino;
+DO $$
+BEGIN
+    IF to_regclass('core.opening_capital_receipts') IS NOT NULL THEN
+        GRANT SELECT (transaction_id) ON core.opening_capital_receipts TO bics_mino;
+    END IF;
+END;
+$$;
+GRANT SELECT ON core.proved_deposit_principals TO bics_mino;
