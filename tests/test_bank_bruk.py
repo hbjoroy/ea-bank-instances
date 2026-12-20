@@ -18,7 +18,9 @@ class BankBruk(unittest.TestCase):
                 subprocess.run([sys.executable, SCRIPT, bank, path], check=True)
                 migrations = path / "migrations/agent"
                 self.assertEqual({p.name for p in migrations.iterdir()},
-                                 {"agent-v1.sql", "agent-bics.sql", "bics-worker.sql"})
+                                 {"agent-v1.sql", "fifth_agent.sql", "agent-bics.sql", "bics-worker.sql"})
+                migrate = (path / "templates/bank-bruk-migrate.yaml").read_text(encoding="utf-8")
+                self.assertIn("-f /migrations/agent-v1.sql -f /migrations/fifth_agent.sql -f /migrations/population.sql", migrate)
                 grants = (migrations / "bics-worker.sql").read_text(encoding="utf-8")
                 self.assertIn(" TO " + permitted + ";", grants)
                 self.assertNotIn(excluded, grants)
