@@ -1,0 +1,57 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: isdalen-savings-definition-v2
+  annotations:
+    argocd.argoproj.io/hook: PostSync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+spec:
+  activeDeadlineSeconds: 120
+  backoffLimit: 2
+  template:
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      containers:
+        - name: register
+          image: docker.io/library/python:3.13-alpine@sha256:0619c4b7628cc1256bd4ba1e8a66b54f9aee37649c722911e49700c9c6133e21
+          resources:
+            limits: {cpu: 100m, memory: 64Mi}
+          securityContext:
+            runAsUser: 65534
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: ["ALL"]}
+          command: ["python", "-B", "-c"]
+          args:
+            - |
+              import json, urllib.request as http, urllib.error
+              base = "http://isdalen-heart:3000/api/v1/definitions"
+              url = base + "/default/daily-savings-batch/"
+              def read(version):
+                  with http.urlopen(url + version, timeout=8) as response:
+                      value = json.load(response)
+                  if (value["namespace"],value["name"],value["version"]) != ("default","daily-savings-batch",version):
+                      raise RuntimeError("unexpected Heart identity")
+                  return value["nodes"]
+              if read("1.0.0")["process"]["queue"] != "savings-batch-process":
+                  raise RuntimeError("missing v1 worker route")
+              source = {{ .Files.Get "pilot/daily-savings-batch-v2.yaml" | toJson }}
+              try:
+                  nodes = read("2.0.0")
+              except urllib.error.HTTPError as err:
+                  if err.code != 404:
+                      raise
+                  req = http.Request(base, data=source.encode(), headers={"Content-Type":"text/plain"})
+                  with http.urlopen(req, timeout=10) as response:
+                      print("Heart registration",response.status)
+                  nodes = read("2.0.0")
+              gate = nodes["result"]
+              condition, = gate["conditions"]
+              expected = source.split("when: |",1)[1].split("next: end-completed",1)[0]
+              if (nodes["start"]["next"] != "process" or nodes["process"]["queue"] != "savings-batch-page"
+                  or nodes["process"]["next"] != "result" or gate["default"] != "end-failed"
+                  or condition["next"] != "end-completed" or condition["when"].split() != expected.split()):
+                  raise RuntimeError("different savings v2 contract")
+              print("Verified both savings routes and v2 reconciliation condition")

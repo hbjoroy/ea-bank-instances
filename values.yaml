@@ -75,11 +75,11 @@ bjoroy-bank:
 
   # ── Core API ──────────────────────────────────────────────────
   coreApi:
-    imageTag: "git-3acaa5b503b041c268115ed16441846f264fcd25@sha256:d6542f88b98b2f415cefad7f238f920a1c6cff9992f0b091ecd9848f6fda6870"
+    imageTag: "git-453adc367d600a00964420b2bf9f301ef9405abd@sha256:1a93bc715c06d6c4013bac5c5d04f6e1742766a0f7b4a518c73b25020ab50e82"
 
   # ── Admin API ────────────────────────────────────────────────
   adminApi:
-    imageTag: "1.4.56@sha256:6d7726b6e25b72688a2452eeb859dcd1861e1ea595239d97c1845d8c59f0148e"
+    imageTag: "git-453adc367d600a00964420b2bf9f301ef9405abd@sha256:9baf2bfe8d00cf8deff11564f6b0469339a4de9ba23a422458589392a2046d63"
 
   # ── Channel Gateway ───────────────────────────────────────────
   channelGateway:
@@ -131,7 +131,7 @@ bjoroy-bank:
 
   # ── Scheduler ────────────────────────────────────────────────
   scheduler:
-    imageTag: "1.4.56@sha256:e7de834d8ed8016b0350291f4f918ce9210f3e98320bcdb11ca6dfee9e2302c1"
+    imageTag: "git-453adc367d600a00964420b2bf9f301ef9405abd@sha256:f2f4962e8185eaeb3b2722d4145e4c45f2be2b9b0ca87c671fd1aa4adf74bf33"
 
   # ── Accounting (subchart) ─────────────────────────────────────
   accounting:
