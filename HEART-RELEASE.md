@@ -25,6 +25,11 @@ namespace `minoa-bank`. It performs no Argo CD sync or database writes.
    Use the candidate OCI digests and the instance's enabled manifest entries.
    Keep different versions in separate files. The checker resolves each
    schedule against the YAML's actual namespace, name and version.
+   For the paged savings schedule, include the exact
+   `pilot/daily-savings-batch-v2.yaml` definition, the original batch definition,
+   and the original child definition. Check the `savings-batch-page` worker
+   in the pinned Core image. The SQL export includes open journal versions
+   so an unfinished date remains covered across a pin change.
    The savings fan-out schedule also requires `default/daily-savings-interest:1.0.0`,
    which the Core worker starts for each agreement. Include that child artifact
    and the images that handle its calculation and settlement queues.
