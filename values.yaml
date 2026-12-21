@@ -136,7 +136,7 @@ bjoroy-bank:
   # ── Accounting (subchart) ─────────────────────────────────────
   accounting:
     accountingApi:
-      imageTag: "0.1.13@sha256:dac630b5cf34d290451e0c9647153076b4bda58389571e43bd9b45f60ad61ebf"
+      imageTag: "git-3fecd0a7bea36466e7fea15dc20cda15db4a20cf@sha256:0810886a7eb8898910545a84073b9b31442ffdbc3359dcec94765184546843f5"
       bankTimezone: "Europe/Oslo"
       requireDepositOpening: true
 
