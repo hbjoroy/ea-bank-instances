@@ -41,7 +41,7 @@ spec:
           command: ["/bin/sh", "-ec"]
           args:
             - |
-              for db in minoa_bank minoa_accounting minoa_treasury; do
+              for db in minoa_accounting minoa_treasury; do
                 psql -X -v ON_ERROR_STOP=1 --single-transaction -d "$db" -f "/migrations/$db.sql"
               done
           volumeMounts:
