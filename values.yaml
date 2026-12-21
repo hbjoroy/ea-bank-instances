@@ -75,7 +75,7 @@ bjoroy-bank:
 
   # ── Core API ──────────────────────────────────────────────────
   coreApi:
-    imageTag: "git-fd5e9424cfbb8e7dc1e91d48e5732ed1e24b848f@sha256:8a76b612e77cc121742a7e2c27b10312d22039cfcf63f0963d426fb7d314de0c"
+    imageTag: "git-2971f9ca82840bfc94a9b4efac9336d5dd5650f5@sha256:95c68f20841555329268bfc04a1160fd1b1d58d1622dd376229224d974636751"
 
   # ── Admin API ────────────────────────────────────────────────
   adminApi:
@@ -136,7 +136,8 @@ bjoroy-bank:
   # ── Accounting (subchart) ─────────────────────────────────────
   accounting:
     accountingApi:
-      imageTag: "git-3fecd0a7bea36466e7fea15dc20cda15db4a20cf@sha256:0810886a7eb8898910545a84073b9b31442ffdbc3359dcec94765184546843f5"
+      imageTag: "git-c298c0e84b2967bba258a90077602554636a5dbd@sha256:b6d4f4bc2fd4f8db51a55696090aba143ffd5ab577f58a69d90dd46e9ab7487c"
+      bankDayExtractMode: active
       bankTimezone: "Europe/Oslo"
       requireDepositOpening: true
 
@@ -153,7 +154,8 @@ bjoroy-bank:
 
   treasury:
     treasuryApi:
-      imageTag: "0.1.7@sha256:9da7ca2539a91a213d0531c9944c121b6a6b0d74da8d891b8fe3813733e05044"
+      imageTag: "git-89ca1cb00b13b41e432ef445b79e411fbd9bc50b@sha256:ae2a5a106469167f2ebdb5635f3afcfa3e30dfb6ebcd4398f03714af34b2452c"
+      bankDayExtractMode: active
 
   adminUi:
     adminUi:
