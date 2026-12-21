@@ -79,7 +79,7 @@ bjoroy-bank:
 
   # ── Admin API ────────────────────────────────────────────────
   adminApi:
-    imageTag: "1.4.52@sha256:f8c8f1188383b1fd4becded7223e87e947e920ea95a033ac19cbe505e625ffd9"
+    imageTag: "1.4.56@sha256:6d7726b6e25b72688a2452eeb859dcd1861e1ea595239d97c1845d8c59f0148e"
 
   # ── Channel Gateway ───────────────────────────────────────────
   channelGateway:
@@ -131,7 +131,7 @@ bjoroy-bank:
 
   # ── Scheduler ────────────────────────────────────────────────
   scheduler:
-    imageTag: "1.4.46@sha256:e6014d447c828dc03144d3e959c50bc8e03c47052cc13faae20b1cda24046469"
+    imageTag: "1.4.56@sha256:e7de834d8ed8016b0350291f4f918ce9210f3e98320bcdb11ca6dfee9e2302c1"
 
   # ── Accounting (subchart) ─────────────────────────────────────
   accounting:
