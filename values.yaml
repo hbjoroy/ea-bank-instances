@@ -75,11 +75,11 @@ bjoroy-bank:
 
   # ── Core API ──────────────────────────────────────────────────
   coreApi:
-    imageTag: "1.4.60@sha256:b2d8433f5f1cbaf86339a4002290fda24bb37324ffaf30994fe13a363516d680"
+    imageTag: "1.4.62@sha256:b16716edefe82a98503027f784bd467c8424c1ea357e6aa3a7ea2a0e8267bf04"
 
   # ── Admin API ────────────────────────────────────────────────
   adminApi:
-    imageTag: "1.4.60@sha256:681c804ef0486d66d8bc9720f02e02c05d8173d96dad4b44ce447dd7878988be"
+    imageTag: "1.4.62@sha256:9af2926adbdb1304dea3b51de9fb982bde593f72a8760c708f0e9933400c7cf3"
 
   # ── Channel Gateway ───────────────────────────────────────────
   channelGateway:
@@ -99,7 +99,7 @@ bjoroy-bank:
     bankId: "ISDA"
     bankSortCodes: "3288"
     nostroScheme: "bragd"
-    imageTag: "1.4.59@sha256:9fddb81bf7e082d35bfa3106e712f30986ceed018d91e0d9d872b08074335aa6"
+    imageTag: "1.4.62@sha256:b57b2918635670370df6424df928a7c667e7c74da630ed8da97c078f0b77c61c"
 
   # Use the same signed FIFTH protocol over private WSS.
   fifthInstant:
@@ -127,11 +127,11 @@ bjoroy-bank:
 
   # ── Definitions Service ──────────────────────────────────────
   definitionsService:
-    imageTag: "1.4.59@sha256:bd6035f5a7a2eb819423d1b5fbc3a09ef87a926738efdf8226df1ce370e37b05"
+    imageTag: "1.4.62@sha256:7aaa28f48ed6cd4ad4e0b83a1412ed3f411e4a2d4725b625a5347fac868cb9ee"
 
   # ── Scheduler ────────────────────────────────────────────────
   scheduler:
-    imageTag: "1.4.60@sha256:b638f807dc753b05377ada12bb94f4518ac5ae9364d0462d0e717734ba25835f"
+    imageTag: "1.4.62@sha256:b23894c5c582cef4d3b5fb589afa926587df24dbfdce67158a68e4851a7a0ca3"
 
   # ── Accounting (subchart) ─────────────────────────────────────
   accounting:
