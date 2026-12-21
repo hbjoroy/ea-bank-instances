@@ -1,0 +1,9 @@
+{{- /* Keep changes to hook inputs visible to Argo CD automated sync. */ -}}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: bank-bruk-migration-revision
+data:
+  coreChart: {{ (index .Subcharts "bjoroy-bank").Chart.Version | quote }}
+  agentSqlSha256: {{ (.Files.Glob "migrations/agent/*.sql").AsConfig | sha256sum | quote }}
+  agentHookSha256: {{ include (print $.Template.BasePath "/bank-bruk-migrate.yaml") . | sha256sum | quote }}
