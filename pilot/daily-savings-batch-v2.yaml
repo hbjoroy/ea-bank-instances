@@ -1,0 +1,36 @@
+name: daily-savings-batch
+namespace: default
+version: "2.0.0"
+description: Freeze the dated savings population, settle bounded pages and reconcile the committed results.
+nodes:
+  start:
+    type: start
+    next: process
+  process:
+    type: task
+    mode: queue
+    queue: savings-batch-page
+    next: result
+  result:
+    type: gate
+    conditions:
+      - when: |
+          local expected = tonumber(metadata.expected)
+          local posted = tonumber(metadata.posted)
+          local skipped = tonumber(metadata.skipped)
+          local batch_id = metadata.batch_id
+          return metadata.batch_result == "completed" and metadata.reconciled == true
+            and type(batch_id) == "string" and batch_id ~= "00000000-0000-0000-0000-000000000000"
+            and batch_id:match("^%x%x%x%x%x%x%x%x%-%x%x%x%x%-%x%x%x%x%-%x%x%x%x%-%x%x%x%x%x%x%x%x%x%x%x%x$") ~= nil
+            and batch_id == metadata.run_id
+            and tonumber(metadata.unfinished) == 0 and tonumber(metadata.failed) == 0
+            and expected ~= nil and posted ~= nil and skipped ~= nil
+            and posted >= 0 and skipped >= 0 and posted + skipped == expected
+        next: end-completed
+    default: end-failed
+  end-completed:
+    type: end
+    description: Every member has a committed posting or documented skip, and Core reconciled the batch.
+  end-failed:
+    type: end
+    description: Inspect the frozen population and reconciliation before resuming the existing run.
