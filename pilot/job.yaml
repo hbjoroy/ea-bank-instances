@@ -1,0 +1,39 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  namespace: isdalen
+  name: isdalen-savings-pilot-20261221
+spec:
+  activeDeadlineSeconds: 82800
+  backoffLimit: 2
+  ttlSecondsAfterFinished: 259200
+  template:
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      containers:
+        - name: pilot
+          image: docker.io/library/postgres@sha256:b60e90042aa6b8dbecd58e224b3e36114dbf8ad754465264c2476ad58a86e45c
+          command: ["/bin/sh", "/pilot/run.sh"]
+          env:
+            - {name: PGHOST, value: postgres-postgresql.database.svc.cluster.local}
+            - {name: PGUSER, value: isdalen_bank}
+            - {name: PGCONNECT_TIMEOUT, value: "5"}
+            - {name: PGOPTIONS, value: "-c statement_timeout=15000 -c lock_timeout=2000"}
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef: {name: isdalen-db-credentials, key: password}
+          resources:
+            requests: {cpu: 1m, memory: 8Mi}
+            limits: {cpu: 100m, memory: 64Mi}
+          securityContext:
+            runAsUser: 999
+            runAsNonRoot: true
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+          volumeMounts:
+            - {name: pilot, mountPath: /pilot, readOnly: true}
+      volumes:
+        - name: pilot
+          configMap: {name: isdalen-savings-pilot-20261221}
