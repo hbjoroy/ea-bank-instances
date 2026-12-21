@@ -75,11 +75,11 @@ bjoroy-bank:
 
   # ── Core API ──────────────────────────────────────────────────
   coreApi:
-    imageTag: "git-2971f9ca82840bfc94a9b4efac9336d5dd5650f5@sha256:95c68f20841555329268bfc04a1160fd1b1d58d1622dd376229224d974636751"
+    imageTag: "1.4.61@sha256:a86ae560be2e6ed0155cf4f135e604552e5f94ca9721e834978a35191cb3ea16"
 
   # ── Admin API ────────────────────────────────────────────────
   adminApi:
-    imageTag: "git-fd5e9424cfbb8e7dc1e91d48e5732ed1e24b848f@sha256:ca0334c4e54cf0e9e60d46bb94cbb46670612c206aac70e2e770fce3c3c3b15b"
+    imageTag: "1.4.61@sha256:9d6b5666058c8b6f749c15f0a862b408f5ba56196054ba6673d1db376bac8803"
 
   # ── Channel Gateway ───────────────────────────────────────────
   channelGateway:
@@ -99,7 +99,7 @@ bjoroy-bank:
     bankId: "MINO"
     bankSortCodes: "3188,3606,3607,3608,3609,3610"
     nostroScheme: "bragd"
-    imageTag: "git-d86a0be78556152c366090487e70368d7a6715f1@sha256:8e64f2d3981c28613897a04e2037f635ead3622b0eff00d30d0d457d50f75ff5"
+    imageTag: "1.4.59@sha256:9fddb81bf7e082d35bfa3106e712f30986ceed018d91e0d9d872b08074335aa6"
 
   # Use the same signed FIFTH protocol over private WSS.
   fifthInstant:
@@ -127,16 +127,16 @@ bjoroy-bank:
 
   # ── Definitions Service ──────────────────────────────────────
   definitionsService:
-    imageTag: "1.4.46@sha256:a864d4e62b3dbacb132bcd53781e4697a47335c54d2fa93ec99d4929573ebf8e"
+    imageTag: "1.4.59@sha256:bd6035f5a7a2eb819423d1b5fbc3a09ef87a926738efdf8226df1ce370e37b05"
 
   # ── Scheduler ────────────────────────────────────────────────
   scheduler:
-    imageTag: "git-fd5e9424cfbb8e7dc1e91d48e5732ed1e24b848f@sha256:cf2ec00467ee781dbde6a8d638f9c5e4a93255fd83fe6841b14ef6069a881573"
+    imageTag: "1.4.61@sha256:c65c5a071f98fae74e7460116041d4e22f0c1bc5668c236e10d8c7637ea1cd93"
 
   # ── Accounting (subchart) ─────────────────────────────────────
   accounting:
     accountingApi:
-      imageTag: "git-c298c0e84b2967bba258a90077602554636a5dbd@sha256:b6d4f4bc2fd4f8db51a55696090aba143ffd5ab577f58a69d90dd46e9ab7487c"
+      imageTag: "0.1.17@sha256:d9c1481017c1bc3f4241cb1d3d70d55c13bb65c197209e76d88f074e8050a7af"
       bankDayExtractMode: active
       bankTimezone: "Europe/Oslo"
       requireDepositOpening: true
@@ -154,7 +154,7 @@ bjoroy-bank:
 
   treasury:
     treasuryApi:
-      imageTag: "git-89ca1cb00b13b41e432ef445b79e411fbd9bc50b@sha256:ae2a5a106469167f2ebdb5635f3afcfa3e30dfb6ebcd4398f03714af34b2452c"
+      imageTag: "0.1.9@sha256:e2efc19b70903045e47f7c5724bc54390ca111b6344495864385fa43290c7f59"
       bankDayExtractMode: active
 
   adminUi:
