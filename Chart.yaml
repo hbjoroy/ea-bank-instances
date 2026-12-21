@@ -2,10 +2,10 @@ apiVersion: v2
 name: isdalen-bank
 description: Isdalen Bank — Bjorøy Bank instance
 type: application
-version: 0.1.88
+version: 0.1.89
 appVersion: "1.4.52"
 
 dependencies:
   - name: bjoroy-bank
-    version: "0.13.6-sca.2-sim.3"
+    version: "0.13.6-sca.2-sim.3-day.1"
     repository: "oci://oci.bjoroy.me/bank"
