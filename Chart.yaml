@@ -2,10 +2,10 @@ apiVersion: v2
 name: minoa-bank
 description: Minoa Bank — Bjorøy Bank instance
 type: application
-version: 0.1.91
+version: 0.1.92
 appVersion: "1.4.56"
 
 dependencies:
   - name: bjoroy-bank
-    version: "0.13.9-sim.2"
+    version: "0.13.9-sim.2-day.1"
     repository: "oci://oci.bjoroy.me/bank"
