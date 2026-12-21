@@ -75,7 +75,7 @@ bjoroy-bank:
 
   # ── Core API ──────────────────────────────────────────────────
   coreApi:
-    imageTag: "1.4.62@sha256:b16716edefe82a98503027f784bd467c8424c1ea357e6aa3a7ea2a0e8267bf04"
+    imageTag: "git-18ef2e13e8c746f006fd25acc159f7adc9a16d3f@sha256:3485482cd0a277cafedbf8c6ef2ae88e760b78dfccd152c5fe2f53049659f642"
 
   # ── Admin API ────────────────────────────────────────────────
   adminApi:
@@ -85,7 +85,7 @@ bjoroy-bank:
   channelGateway:
     scaSigningSecret: bank-sca-signing-v2
     scaBaseUrl: "https://minoa-bank.bjoroy.me"
-    imageTag: "git-9d53cde964e97040c6592df9c4253f37d4aae5ec@sha256:0e5105e283b10cd2fdc06509fcea93d20f1525214425b3589de3a6ecf41ab542"
+    imageTag: "git-d0d91f1ae95b2e75031c98267d4af07a1d426034@sha256:d77ceaf659058fe97597054e89821a64ac4b1c3819f6b6636cf6ca5f338eee8e"
 
   # ── FIFTH scheme trust ────────────────────────────────────────
   # This bank is a FIFTH participant (participant id = paymentEngine.bankId):
