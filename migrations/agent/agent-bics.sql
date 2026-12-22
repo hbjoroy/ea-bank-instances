@@ -173,8 +173,21 @@ ALTER TABLE core.transactions ADD COLUMN IF NOT EXISTS agent_bics_purpose text
 -- or to unrelated customer records is needed by the file receiver.
 CREATE TABLE IF NOT EXISTS payments.simulation_batch_plan (
     fingerprint bytea PRIMARY KEY CHECK (octet_length(fingerprint)=32),
-    purpose text NOT NULL CHECK (purpose IN ('salary','rent'))
+    purpose text NOT NULL
 );
+ALTER TABLE payments.simulation_batch_plan DROP CONSTRAINT IF EXISTS simulation_batch_plan_purpose_check;
+ALTER TABLE payments.simulation_batch_plan ADD CONSTRAINT simulation_batch_plan_purpose_check
+    CHECK (purpose IN ('salary','rent',
+        'bill:Straum og nettleige',
+        'bill:Mobil',
+        'bill:Forsikring',
+        'bill:Årspremie reise',
+        'bill:Barnehage',
+        'bill:SFO',
+        'bill:Felleskostnader',
+        'bill:Vedlikehald bustad',
+        'bill:Kommunale avgifter',
+        'bill:Kortoppgjer'));
 CREATE OR REPLACE FUNCTION payments.simulation_batch(src text, dst text, minor bigint, ref text)
 RETURNS text LANGUAGE sql STABLE STRICT AS $$
     SELECT purpose FROM payments.simulation_batch_plan
@@ -213,7 +226,8 @@ BEGIN
         END IF;
         IF NEW.transaction_id IS NOT NULL THEN
             UPDATE core.transactions SET description=
-                CASE WHEN usage_code='salary' THEN 'Løn' ELSE 'Husleige' END || ' · ' || description
+                CASE usage_code WHEN 'salary' THEN 'Løn' WHEN 'rent' THEN 'Husleige'
+                    ELSE split_part(usage_code,':',2) END || ' · ' || description
             WHERE id=NEW.transaction_id AND end_to_end_id=NEW.order_reference
                 AND agent_payment_id IS NULL AND agent_bics_purpose IS NULL;
             IF NOT FOUND THEN RAISE EXCEPTION 'Missing simulation booking'; END IF;
