@@ -15,7 +15,7 @@ bragd-rtgs-chart:
     image: "oci.bjoroy.me/fifth/fifth-instant:0.2.7-rc.e866b98@sha256:594996d27bd0217e6804924bb43e04b26204f98decced0c654a6c4212c13f36e"
   bicsOnline:
     enabled: true
-    image: "oci.bjoroy.me/bank/bics-online:git-32b881ec106d7ebcba2eee1584b7829c717b6321@sha256:fde7ebdab42c1ff14ac8c853901b2582f03914f4c41ec7c95e381bb11d9ba277"
+    image: "oci.bjoroy.me/bank/bics-online:git-3b2cfb8d37d30fdc78f4bd3fe52e85cede9854ff@sha256:064fb59e6485798a1b14107426e96e7768e1790a99a2af7bf32925aa0137b357"
   bragdApi:
     imageTag: "git-9c3d0eda1b5edc74e42dd8b610a771a0c4281239@sha256:a5311725ef54676fae793deb402dc5370a2a32da4b129e05d957d32469ac566a"
   onboarding:
