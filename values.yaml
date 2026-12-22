@@ -160,7 +160,7 @@ bjoroy-bank:
 
   adminUi:
     adminUi:
-      imageTag: "git-c0a10521724a1af263b9c383a040cc807a9ff3b1@sha256:65ba21524b5b5a496bef4b55cd082ee19e714bf32f236c827084b5d4c97099b7"
+      imageTag: "git-4d2f4c549cc8a01637b5ab994aed547152d8991a@sha256:2a660c1d26291e39e8a5fc889e2782eee7d8f4e5a8175a03bd7feb76f267cccf"
 
   # ── Ingress ───────────────────────────────────────────────────
   ingress:
