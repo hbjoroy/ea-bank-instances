@@ -26,7 +26,7 @@ spec:
             seccompProfile: {type: RuntimeDefault}
           containers:
             - name: simulation
-              image: "{{ $b.global.imageRegistry }}/bank-payment-engine:{{ $b.paymentEngine.imageTag }}"
+              image: "{{ $b.global.imageRegistry }}/bank-payment-engine:{{ .Values.simulation.imageTag }}"
               command: ["/usr/local/bin/payment-engine","--simulation-tick"]
               securityContext:
                 allowPrivilegeEscalation: false

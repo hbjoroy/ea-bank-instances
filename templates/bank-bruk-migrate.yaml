@@ -40,7 +40,7 @@ spec:
               value: "-c lock_timeout=5s"
           command: ["/bin/sh","-ec"]
           args:
-            - exec psql -X -v ON_ERROR_STOP=1 --single-transaction -d "$PGUSER" -f /migrations/agent-v1.sql -f /migrations/fifth_agent.sql -f /migrations/population.sql -f /migrations/agent-bics.sql -f /migrations/bics-routes.sql -f /migrations/bics-worker.sql
+            - exec psql -X -v ON_ERROR_STOP=1 --single-transaction -d "$PGUSER" -f /migrations/agent-v1.sql -f /migrations/fifth_agent.sql -f /migrations/population.sql -f /migrations/agent-bics.sql -f /migrations/bics-routes.sql -f /migrations/bics-worker.sql -f /migrations/simulation-batch.sql
           volumeMounts:
             - {name: migrations, mountPath: /migrations, readOnly: true}
       volumes:
