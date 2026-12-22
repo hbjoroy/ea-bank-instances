@@ -168,12 +168,58 @@ CREATE TABLE IF NOT EXISTS core.agent_bics_senders (
 ALTER TABLE core.transactions ADD COLUMN IF NOT EXISTS agent_bics_purpose text
     CHECK(agent_bics_purpose IN ('salary','rent'));
 
--- On this test corridor only, constrain both sides to enrolled customers.
+-- Only exact cross-bank instructions reviewed by both participants.
+-- Keep digests after settlement for replay. No access to the simulation queue
+-- or to unrelated customer records is needed by the file receiver.
+CREATE TABLE IF NOT EXISTS payments.simulation_batch_plan (
+    fingerprint bytea PRIMARY KEY CHECK (octet_length(fingerprint)=32),
+    purpose text NOT NULL CHECK (purpose IN ('salary','rent'))
+);
+CREATE OR REPLACE FUNCTION payments.simulation_batch(src text, dst text, minor bigint, ref text)
+RETURNS text LANGUAGE sql STABLE STRICT AS $$
+    SELECT purpose FROM payments.simulation_batch_plan
+    WHERE fingerprint=sha256(convert_to(src||':'||dst||':'||minor::text||':'||ref,'UTF8'))
+$$;
+
+-- Check the approved simulator plan separately from agent mandates.
 -- The BICS consumer commits the result line and the journal in one transaction.
 CREATE OR REPLACE FUNCTION payments.bind_agent_bics_result() RETURNS trigger LANGUAGE plpgsql AS $$
 DECLARE
     usage_code text;
 BEGIN
+    IF NEW.order_reference ~ '^SIM-[0-9a-f]{26}$' THEN
+        usage_code := payments.simulation_batch(
+            CASE WHEN NEW.minor<0 THEN NEW.account ELSE NEW.counter_account END,
+            CASE WHEN NEW.minor<0 THEN NEW.counter_account ELSE NEW.account END,
+            abs(NEW.minor), NEW.order_reference);
+        IF usage_code IS NULL OR NEW.sender_partner <> (CASE WHEN usage_code='salary' THEN 'ISDA' ELSE 'MINO' END)
+            OR NEW.participant <> (CASE WHEN (usage_code='salary')=(NEW.minor<0) THEN 'ISDA' ELSE 'MINO' END)
+        THEN RAISE EXCEPTION 'Unapproved simulation settlement'; END IF;
+        IF NEW.payment_order_id IS NOT NULL THEN
+            PERFORM 1 FROM payments.payment_orders o
+            WHERE o.id=NEW.payment_order_id AND o.currency='BRG'
+              AND o.payment_product='norwegian-domestic-credit-transfers'
+              AND o.amount=abs(NEW.minor)/100.0 AND o.end_to_end_id=NEW.order_reference
+              AND ((NEW.minor<0 AND o.payment_type='bics'
+                    AND o.initiator_subject='urn:rocket:bank-simulator:v1'
+                    AND o.initiator_customer_id='042eb769-37f9-46fb-b4f2-cc17ea5351ca'
+                    AND right(o.debtor_identifier,11)=NEW.account
+                    AND right(o.creditor_identifier,11)=NEW.counter_account)
+                OR (NEW.minor>0 AND o.payment_type='bics-incoming'
+                    AND o.debtor_identifier=NEW.counter_account AND o.creditor_identifier=NEW.account));
+            IF NOT FOUND THEN RAISE EXCEPTION 'Simulation order mismatch'; END IF;
+        ELSIF NEW.minor<0 OR NEW.transaction_id IS NOT NULL THEN
+            RAISE EXCEPTION 'Missing simulation payment';
+        END IF;
+        IF NEW.transaction_id IS NOT NULL THEN
+            UPDATE core.transactions SET description=
+                CASE WHEN usage_code='salary' THEN 'Løn' ELSE 'Husleige' END || ' · ' || description
+            WHERE id=NEW.transaction_id AND end_to_end_id=NEW.order_reference
+                AND agent_payment_id IS NULL AND agent_bics_purpose IS NULL;
+            IF NOT FOUND THEN RAISE EXCEPTION 'Missing simulation booking'; END IF;
+        END IF;
+        RETURN NEW;
+    END IF;
     IF NEW.minor < 0 THEN
         SELECT m.purpose INTO STRICT usage_code FROM payments.agent_orders x
         JOIN payments.agent_mandates m ON m.id=x.mandate

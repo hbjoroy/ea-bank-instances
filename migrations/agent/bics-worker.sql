@@ -35,3 +35,4 @@ BEGIN
 END;
 $$;
 GRANT SELECT ON core.proved_deposit_principals TO bics_isda;
+GRANT SELECT ON payments.simulation_batch_plan TO bics_isda;
