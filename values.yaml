@@ -80,7 +80,7 @@ bjoroy-bank:
 
   # ── Admin API ────────────────────────────────────────────────
   adminApi:
-    imageTag: "git-65c78842b62366802b74898ac6ea94c1fb763539@sha256:df8888f24df2ea81794845f358ef10c4dd24e2bc042cd499d4fff012dba0d272"
+    imageTag: "git-989cafe798c2379cfd8867caf2e6c5226e89a870@sha256:56878a65ac55f2ca51e05845a79f3238818e5bb7e8d60ecd54b6ca01087b316f"
 
   # ── Channel Gateway ───────────────────────────────────────────
   channelGateway:
@@ -160,7 +160,7 @@ bjoroy-bank:
 
   adminUi:
     adminUi:
-      imageTag: "git-d2dc5f0e810e4aa29396994e72437b4e1193a56d@sha256:0cbc7bdd59c9b6ce373dfcfdc602a96112d2d459667bdb87927f2ea2da719e66"
+      imageTag: "git-984acc58a369c2d4e7f47d0ab4119bc318f34bf5@sha256:a3133c250fcc23b32edbcd54943a24813f17bee0031e250f160bc56de8c7986e"
 
   # ── Database setup (pre-install) ─────────────────────────────
   setup:
