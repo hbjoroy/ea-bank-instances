@@ -2,6 +2,7 @@
 # All other values inherit from the bjoroy-bank chart defaults
 
 simulation:
+  imageTag: "git-f240c1fa3419ff0704e00bde674106f9b9086f1d@sha256:e58b73800d7fcd4761c114638cf7a5ce3d1cb4c8b0f4805aec0c84998264fb59"
   schedule: "7 0,3,6,8-18,21 * * *"
   suspend: false
 
