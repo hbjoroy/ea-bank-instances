@@ -160,7 +160,7 @@ bjoroy-bank:
 
   adminUi:
     adminUi:
-      imageTag: "git-984acc58a369c2d4e7f47d0ab4119bc318f34bf5@sha256:a3133c250fcc23b32edbcd54943a24813f17bee0031e250f160bc56de8c7986e"
+      imageTag: "git-c0a10521724a1af263b9c383a040cc807a9ff3b1@sha256:65ba21524b5b5a496bef4b55cd082ee19e714bf32f236c827084b5d4c97099b7"
 
   # ── Database setup (pre-install) ─────────────────────────────
   setup:
