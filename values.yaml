@@ -80,7 +80,7 @@ bjoroy-bank:
 
   # ── Admin API ────────────────────────────────────────────────
   adminApi:
-    imageTag: "1.4.62@sha256:9af2926adbdb1304dea3b51de9fb982bde593f72a8760c708f0e9933400c7cf3"
+    imageTag: "git-65c78842b62366802b74898ac6ea94c1fb763539@sha256:df8888f24df2ea81794845f358ef10c4dd24e2bc042cd499d4fff012dba0d272"
 
   # ── Channel Gateway ───────────────────────────────────────────
   channelGateway:
@@ -160,7 +160,7 @@ bjoroy-bank:
 
   adminUi:
     adminUi:
-      imageTag: "0.2.23@sha256:952d5660e228d2edf2888932c200810df2f8410779be7dfb82cace8a2c3602cd"
+      imageTag: "git-d2dc5f0e810e4aa29396994e72437b4e1193a56d@sha256:0cbc7bdd59c9b6ce373dfcfdc602a96112d2d459667bdb87927f2ea2da719e66"
 
   # ── Ingress ───────────────────────────────────────────────────
   ingress:
