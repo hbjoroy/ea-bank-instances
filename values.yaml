@@ -12,7 +12,7 @@ bragd-rtgs-chart:
 
   fifthBridge:
     enabled: true
-    image: "oci.bjoroy.me/fifth/fifth-instant:0.2.7-rc.e866b98@sha256:594996d27bd0217e6804924bb43e04b26204f98decced0c654a6c4212c13f36e"
+    image: "oci.bjoroy.me/fifth/fifth-instant:0.2.7-rc.a2fae24@sha256:639d262c0b90fdca91389eb81a60f775bcffd1cd8ce90e19f62220fe38ad1746"
   bicsOnline:
     enabled: true
     image: "oci.bjoroy.me/bank/bics-online:git-22e2293a36c92a8333b24405303cfd6203bc6ccf@sha256:864eda8565c172ef27f8c4c44fac081e140c05cbeba0e24deed9a384b3bf7d1d"
