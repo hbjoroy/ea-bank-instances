@@ -106,7 +106,7 @@ bjoroy-bank:
   fifthInstant:
     enabled: true
     environment: prod
-    image: "oci.bjoroy.me/fifth/fifth-instant:0.2.7-rc.e866b98@sha256:594996d27bd0217e6804924bb43e04b26204f98decced0c654a6c4212c13f36e"
+    image: "oci.bjoroy.me/fifth/fifth-instant:0.2.7-rc.a2fae24@sha256:639d262c0b90fdca91389eb81a60f775bcffd1cd8ce90e19f62220fe38ad1746"
     url: "wss://fifth-instant-gateway.fifth-network.svc.cluster.local:8443/v1/connect"
     membersUrl: "http://bragd-rtgs-bragd-api.bragd-rtgs.svc.cluster.local:8095/api/v1/fifth/directory"
 
