@@ -100,7 +100,7 @@ bjoroy-bank:
     bankId: "ISDA"
     bankSortCodes: "3288"
     nostroScheme: "bragd"
-    imageTag: "1.4.62@sha256:b57b2918635670370df6424df928a7c667e7c74da630ed8da97c078f0b77c61c"
+    imageTag: "git-806858d4bbac9ec6bdafd20dec67723169ff2b05@sha256:29d50db0288e298bc4b5db2fcb190cee5ec114a7d7c56b20113d2a2a9dd020c2"
 
   # Use the same signed FIFTH protocol over private WSS.
   fifthInstant:
